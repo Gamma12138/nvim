@@ -81,11 +81,12 @@ init.lua
 
 ### Treesitter 策略
 
-- parser 管理由 `romus204/tree-sitter-manager.nvim` 接管
-- `specs/core.lua` 只显式设置 `ensure_installed`，不重写插件默认选项
-- 默认安装 bash、c、c_sharp、cpp、css、dockerfile、go、html、html_tags、
-  javascript、json、just、lua、make、markdown、python、rust、sql、toml、tsx、
-  typescript、zig parsers
+- parser 管理由 `nvim-treesitter/nvim-treesitter`（`main` 分支）接管
+- `specs/core.lua` 通过 `require("nvim-treesitter").install()` 声明默认 parser
+  列表，沿用插件默认 `install_dir`（`stdpath("data")/site`），不覆盖其它选项
+- 默认安装 bash、c、c_sharp、cpp、css、dockerfile、go、html、javascript、
+  json、just、lua、make、markdown、markdown_inline、python、rust、sql、toml、
+  tsx、typescript、zig 等 parsers
 - 高亮由 Neovim core `vim.treesitter.start()` 启用
 - `nvim-ts-autotag` 使用自己的 setup 方式
 - **不保留旧 `nvim-treesitter.configs.setup` 兼容层**
@@ -140,7 +141,7 @@ ln -s ~/projects/nvim-lite ~/.config/nvim
 | `:ConfigHealth` | 配置级健康检查 |
 | `:Lazy sync` | 同步插件版本 |
 | `:Mason` | 管理 LSP / formatter / debugger 工具链 |
-| `:TSManager` | 管理 treesitter parsers |
+| `:TSUpdate` / `:TSInstall` | 安装、更新 treesitter parsers |
 | `:Neotree` | 切换文件树 |
 
 ## 本地检查

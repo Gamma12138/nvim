@@ -7,7 +7,7 @@
 1. 确保满足[运行环境要求](../README.md#运行环境要求)
 2. 将仓库内容放到 `~/.config/nvim` 或软链接过去
 3. 运行 `nvim`，`lazy.nvim` 会自动 bootstrap
-4. 首次启动会通过 `tree-sitter-manager.nvim` 安装默认 parser 列表
+4. 首次启动会通过 `nvim-treesitter` 的 `install()` 在后台安装默认 parser 列表
 5. 运行 `:Mason` 手动安装 LSP / formatter / debugger 工具链
 
 ## 日常更新
@@ -23,11 +23,12 @@
 ### Treesitter Parser 更新
 
 ```vim
-:TSManager
+:TSUpdate
 ```
 
-在 `:Lazy sync` 后打开 parser 管理界面。把光标移到对应 parser 上，
-按 `u` 更新，按 `i` 安装，按 `x` 移除。
+在 `:Lazy sync` 后运行，按 manifest 中钉住的 revision 更新所有已装 parser。
+单独安装或重装某个语言用 `:TSInstall <lang>`（已装则跳过，`!` 强制重装），
+删除用 `:TSUninstall <lang>`，查看历史操作日志用 `:TSLog`。
 
 ### Mason 工具链更新
 
@@ -63,7 +64,7 @@ rumdl check README.md README.en.md docs/*.md
 | `:Lazy` | 打开 lazy.nvim 管理界面 |
 | `:Mason` | 管理 LSP / formatter / debugger 工具链 |
 | `:MasonUpdate` | 更新 Mason 已安装的工具 |
-| `:TSManager` | 管理 treesitter parsers |
+| `:TSUpdate` / `:TSInstall` | 安装、更新 treesitter parsers |
 | `:Neotree` | 切换文件树 |
 
 ## 常见故障
@@ -74,9 +75,10 @@ rumdl check README.md README.en.md docs/*.md
 
 处理：
 
-1. 确认 parser 在 `specs/core.lua` 的 `ensure_installed` 列表中
-2. 运行 `:TSManager` 安装或更新对应 parser
+1. 确认 parser 在 `specs/core.lua` 的安装列表中
+2. 运行 `:TSInstall <lang>` 安装，或 `:TSUpdate` 更新到钉住的 revision
 3. 检查 `tree-sitter` CLI 是否可用：`tree-sitter --version`
+4. 运行 `:checkhealth nvim-treesitter` 查看 parser / queries 状态
 
 ### 缺外部命令
 
