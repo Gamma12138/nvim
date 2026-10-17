@@ -24,10 +24,11 @@ return function()
     },
 
     {
-      "romus204/tree-sitter-manager.nvim",
+      "nvim-treesitter/nvim-treesitter",
       lazy = false,
-      opts = {
-        ensure_installed = {
+      build = ":TSUpdate",
+      config = function()
+        local ensure_installed = {
           "bash",
           "c",
           "c_sharp",
@@ -47,35 +48,37 @@ return function()
           "gotmpl",
           "gowork",
           "html",
-          "jsdoc",
-          "luadoc",
-          "vimdoc",
-          "html_tags",
           "javascript",
+          "jsdoc",
           "json",
           "just",
+          "kdl",
+          "luadoc",
           "lua",
           "make",
           "markdown",
+          "markdown_inline",
           "python",
+          "robots_txt",
           "rust",
           "sql",
           "ssh_config",
           "toml",
           "tsx",
           "typescript",
+          "vimdoc",
           "xml",
           "yaml",
           "zig",
-          "ini",
           "hcl",
-          "kdl",
-          "robots_txt",
-        },
-      },
+          "ini",
+        }
 
-      config = function(_, opts)
-        require("tree-sitter-manager").setup(opts)
+        -- 使用插件默认 install_dir（stdpath("data")/site）；
+        -- headless 下跳过安装，避免检查/CI 触发下载。
+        if #vim.api.nvim_list_uis() > 0 then
+          require("nvim-treesitter").install(ensure_installed)
+        end
 
         vim.api.nvim_create_autocmd("FileType", {
           group = vim.api.nvim_create_augroup("devil_treesitter", { clear = true }),
