@@ -1,21 +1,3 @@
-local telescope = require("telescope")
-
-local extensions_list = {
-  "fzf",
-  "project",
-  "ui-select",
-  "undo",
-  "ast_grep",
-  "smart_open",
-}
-
-for _, value in pairs(extensions_list) do
-  local ok, err = pcall(telescope.load_extension, value)
-  if not ok then
-    vim.notify(("telescope extension '%s' load failed: %s"):format(value, err), vim.log.levels.WARN)
-  end
-end
-
 return {
   defaults = {
     initial_mode = "insert",

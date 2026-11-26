@@ -27,15 +27,23 @@ return function()
         { "<leader>fo", "<cmd> Telescope oldfiles <CR>", desc = "Find oldfiles" },
         { "<leader>fz", "<cmd> Telescope current_buffer_fuzzy_find <CR>", desc = "Find in current buffer" },
         { "<leader>fp", "<cmd> Telescope project <CR>", desc = "Find recently projects" },
-        { "<leader>fe", "<cmd> Telescope file_browser <CR>", desc = "Open file browser" },
         { "<leader>sg", "<cmd> Telescope ast_grep <CR>", desc = "Use ast-grep to search" },
         { "<leader>cm", "<cmd> Telescope git_commits <CR>", desc = "Git commits" },
         { "<leader>gt", "<cmd> Telescope git_status <CR>", desc = "Git status" },
-        { "<leader>pt", "<cmd> Telescope terms <CR>", desc = "Pick hidden term" },
         { "<leader>ma", "<cmd> Telescope marks <CR>", desc = "telescope bookmarks" },
       },
       opts = function()
         return require("devil.plugins.configs.telescope")
+      end,
+      config = function(_, opts)
+        local telescope = require("telescope")
+        telescope.setup(opts)
+        for _, name in ipairs({ "fzf", "project", "ui-select", "undo", "ast_grep", "smart_open" }) do
+          local ok, err = pcall(telescope.load_extension, name)
+          if not ok then
+            vim.notify(("telescope extension '%s' load failed: %s"):format(name, err), vim.log.levels.WARN)
+          end
+        end
       end,
     },
 

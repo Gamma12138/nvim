@@ -169,6 +169,29 @@ return function()
           mode = { "n", "t" },
         },
         {
+          "<leader>pt",
+          function()
+            local hidden = vim.tbl_filter(function(term)
+              return not term:win_valid()
+            end, Snacks.terminal.list())
+            if #hidden == 0 then
+              vim.notify("No hidden terminals")
+              return
+            end
+            vim.ui.select(hidden, {
+              prompt = "Hidden terminals",
+              format_item = function(term)
+                return vim.api.nvim_buf_get_name(term.buf)
+              end,
+            }, function(term)
+              if term then
+                term:show()
+              end
+            end)
+          end,
+          desc = "Pick hidden terminal",
+        },
+        {
           "<leader>cR",
           function()
             Snacks.rename.rename_file()

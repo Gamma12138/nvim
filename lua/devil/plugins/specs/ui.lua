@@ -18,6 +18,7 @@ return function()
       cmd = "Neotree",
       keys = {
         { "<A-m>", "<cmd> Neotree toggle <CR>", desc = "Toggle neotree" },
+        { "<leader>fe", "<cmd>Neotree focus filesystem<CR>", desc = "Open file browser" },
       },
       opts = require("devil.plugins.configs.neo-tree"),
     },
