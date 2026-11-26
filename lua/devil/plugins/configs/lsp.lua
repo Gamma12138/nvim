@@ -52,7 +52,30 @@ require("mason-lspconfig").setup({
   ensure_installed = {},
 })
 
-local vue_server = vim.uv.fs_realpath(vim.fn.exepath("vue-language-server"))
+local function vue_plugin_location()
+  local executable = vim.uv.fs_realpath(vim.fn.exepath("vue-language-server"))
+  if not executable then
+    return
+  end
+
+  local server_dir = vim.env.VUE_LANGUAGE_SERVER_PATH
+  if not server_dir then
+    server_dir = vim.fs.dirname(vim.fs.dirname(executable))
+    -- npm wrappers can live in prefix/bin while the package lives in prefix/lib.
+    local global_package = vim.fs.joinpath(server_dir, "lib/node_modules/@vue/language-server")
+    server_dir = vim.uv.fs_realpath(global_package) or server_dir
+  end
+  local location = vim.fs.root(server_dir, "node_modules/@vue/typescript-plugin/index.js")
+  if not location then
+    vim.notify_once(
+      "Vue LSP: cannot find @vue/typescript-plugin. Set VUE_LANGUAGE_SERVER_PATH to the @vue/language-server package directory.",
+      vim.log.levels.WARN
+    )
+  end
+  return location
+end
+
+local vue_plugin = vue_plugin_location()
 local eslint_root_dir = vim.lsp.config.eslint.root_dir
 
 local servers = {
@@ -184,13 +207,13 @@ local servers = {
 
   -- Vue 3 forwards embedded TypeScript requests to a JS tsserver with the Vue plugin.
   ts_ls = {
-    enabled = vue_server ~= nil,
+    enabled = vue_plugin ~= nil,
     filetypes = { "vue" },
     init_options = {
       plugins = {
         {
           name = "@vue/typescript-plugin",
-          location = vue_server and vim.fs.dirname(vim.fs.dirname(vue_server)),
+          location = vue_plugin,
           languages = { "vue" },
         },
       },
@@ -252,6 +275,7 @@ local servers = {
   },
 
   vue_ls = {
+    enabled = vue_plugin ~= nil,
     settings = {
       vue = {
         inlayHints = {
