@@ -53,6 +53,7 @@ require("mason-lspconfig").setup({
 })
 
 local vue_server = vim.uv.fs_realpath(vim.fn.exepath("vue-language-server"))
+local eslint_root_dir = vim.lsp.config.eslint.root_dir
 
 local servers = {
   bashls = {},
@@ -196,7 +197,16 @@ local servers = {
     },
   },
 
-  eslint = {},
+  eslint = {
+    root_dir = function(bufnr, on_dir)
+      eslint_root_dir(bufnr, function(root)
+        local cmd = "vscode-eslint-language-server"
+        if vim.fn.executable(vim.fs.joinpath(root, "node_modules/.bin", cmd)) == 1 or vim.fn.executable(cmd) == 1 then
+          on_dir(root)
+        end
+      end)
+    end,
+  },
 
   jsonls = {
     settings = {
