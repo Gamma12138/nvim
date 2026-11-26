@@ -1,5 +1,4 @@
 local utils = require("devil.core.utils")
-local lsp_util = require("lspconfig.util")
 
 ---Return whether the current machine is Linux on ARM64/AArch64.
 ---@return boolean
@@ -52,6 +51,8 @@ require("mason-lspconfig").setup({
   automatic_enable = false,
   ensure_installed = {},
 })
+
+local vue_server = vim.uv.fs_realpath(vim.fn.exepath("vue-language-server"))
 
 local servers = {
   bashls = {},
@@ -169,36 +170,33 @@ local servers = {
     },
   },
 
-  vtsls = {
+  tsc = {
     settings = {
-      typescript = {
+      ["js/ts"] = {
         inlayHints = {
-          parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = true },
-          parameterTypes = { enabled = true },
-          variableTypes = { enabled = true, suppressWhenTypeMatchesName = true },
-          propertyDeclarationTypes = { enabled = true },
-          functionLikeReturnTypes = { enabled = true },
-          enumMemberValues = { enabled = true },
+          parameterNames = { enabled = "all" },
+          variableTypes = { suppressWhenTypeMatchesName = true },
         },
       },
     },
   },
 
-  eslint = {
-    root_dir = function(fname)
-      local root_file = lsp_util.insert_package_json({
-        ".eslintrc",
-        ".eslintrc.js",
-        ".eslintrc.cjs",
-        ".eslintrc.yaml",
-        ".eslintrc.yml",
-        ".eslintrc.json",
-        "eslint.config.js",
-        "eslint.config.mjs",
-      }, "eslintConfig", fname)
-      return lsp_util.root_pattern(unpack(root_file))(fname)
-    end,
+  -- Vue 3 forwards embedded TypeScript requests to a JS tsserver with the Vue plugin.
+  ts_ls = {
+    enabled = vue_server ~= nil,
+    filetypes = { "vue" },
+    init_options = {
+      plugins = {
+        {
+          name = "@vue/typescript-plugin",
+          location = vue_server and vim.fs.dirname(vim.fs.dirname(vue_server)),
+          languages = { "vue" },
+        },
+      },
+    },
   },
+
+  eslint = {},
 
   jsonls = {
     settings = {
@@ -242,21 +240,6 @@ local servers = {
       },
     },
   },
-
-  -- tsgo = {
-  --   settings = {
-  --     typescript = {
-  --       inlayHints = {
-  --         parameterNames = { enabled = "literals" },
-  --         parameterTypes = { enabled = true },
-  --         variableTypes = { enabled = true },
-  --         propertyDeclarationTypes = { enabled = true },
-  --         functionLikeReturnTypes = { enabled = true },
-  --         enumMemberValues = { enabled = true },
-  --       },
-  --     },
-  --   },
-  -- },
 
   vue_ls = {
     settings = {
