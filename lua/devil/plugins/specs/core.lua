@@ -181,11 +181,16 @@ return function()
             vim.ui.select(hidden, {
               prompt = "Hidden terminals",
               format_item = function(term)
-                return vim.api.nvim_buf_get_name(term.buf)
+                return term:buf_valid() and vim.api.nvim_buf_get_name(term.buf) or "Closed terminal"
               end,
             }, function(term)
-              if term then
+              if not term then
+                return
+              end
+              if term:buf_valid() then
                 term:show()
+              else
+                vim.notify("The selected terminal has closed")
               end
             end)
           end,
