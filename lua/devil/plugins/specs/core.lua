@@ -28,6 +28,13 @@ return function()
       lazy = false,
       build = ":TSUpdate",
       config = function()
+        vim.api.nvim_create_autocmd("User", {
+          pattern = "TSUpdate",
+          callback = function()
+            require("nvim-treesitter.parsers").cpp.install_info.queries = "queries"
+          end,
+        })
+
         local ensure_installed = {
           "bash",
           "c",
