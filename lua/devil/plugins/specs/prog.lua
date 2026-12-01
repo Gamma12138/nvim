@@ -133,9 +133,7 @@ return function()
         "nvim-neotest/nvim-nio",
         "nvim-neotest/neotest-python",
         "nvim-neotest/neotest-jest",
-        "nvim-neotest/neotest-plenary",
         "nvim-neotest/neotest-go",
-        "lawrence-laz/neotest-zig",
       },
       keys = {
         {
