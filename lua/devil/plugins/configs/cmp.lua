@@ -40,16 +40,18 @@ return {
   },
 
   cmdline = {
-    sources = function()
-      local type = vim.fn.getcmdtype()
-      if type == "/" or type == "?" then
-        return { "buffer" }
-      end
-      if type == ":" then
-        return { "cmdline" }
-      end
-      return {}
-    end,
+    sources = {
+      default = function()
+        local cmdtype = vim.fn.getcmdtype()
+        if cmdtype == "/" or cmdtype == "?" then
+          return { "buffer" }
+        end
+        if cmdtype == ":" then
+          return { "cmdline" }
+        end
+        return {}
+      end,
+    },
   },
 
   sources = {

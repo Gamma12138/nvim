@@ -3,8 +3,11 @@ return function()
     {
       "saghen/blink.cmp",
       event = "VeryLazy",
-      dependencies = "rafamadriz/friendly-snippets",
-      version = "1.*",
+      dependencies = { "saghen/blink.lib", "rafamadriz/friendly-snippets" },
+      branch = "main", -- v2 development branch
+      build = function()
+        require("blink.cmp").build():wait()
+      end,
       opts = function()
         return require("devil.plugins.configs.cmp")
       end,
