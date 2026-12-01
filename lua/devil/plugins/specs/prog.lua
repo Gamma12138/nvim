@@ -12,6 +12,22 @@ return function()
     },
 
     {
+      "saghen/blink.pairs",
+      dependencies = "saghen/blink.lib",
+      version = "0.7.*",
+      lazy = false,
+      build = function()
+        require("blink.pairs").build():wait()
+      end,
+      opts = {
+        mappings = {
+          -- Keep the existing insert-mode shortcut for the beginning of the line.
+          wrap = { ["<C-b>"] = false },
+        },
+      },
+    },
+
+    {
       "milanglacier/minuet-ai.nvim",
       event = "InsertEnter",
       opts = {
