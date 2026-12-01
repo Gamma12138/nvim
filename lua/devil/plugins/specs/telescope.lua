@@ -8,7 +8,6 @@ return function()
         "debugloop/telescope-undo.nvim",
         "Marskey/telescope-sg",
         "nvim-telescope/telescope-project.nvim",
-        "nvim-telescope/telescope-ui-select.nvim",
         { "nvim-telescope/telescope-fzf-native.nvim", build = "CC=clang make" },
       },
       cmd = "Telescope",
@@ -38,7 +37,7 @@ return function()
       config = function(_, opts)
         local telescope = require("telescope")
         telescope.setup(opts)
-        for _, name in ipairs({ "fzf", "project", "ui-select", "undo", "ast_grep", "smart_open" }) do
+        for _, name in ipairs({ "fzf", "project", "undo", "ast_grep", "smart_open" }) do
           local ok, err = pcall(telescope.load_extension, name)
           if not ok then
             vim.notify(("telescope extension '%s' load failed: %s"):format(name, err), vim.log.levels.WARN)
