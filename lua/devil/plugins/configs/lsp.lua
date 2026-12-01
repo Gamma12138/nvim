@@ -85,6 +85,7 @@ local servers = {
   docker_language_server = {},
   emmet_language_server = {},
   html = {},
+  jdtls = { enabled = vim.fn.executable("jdtls") == 1 },
 
   hls = {
     settings = {

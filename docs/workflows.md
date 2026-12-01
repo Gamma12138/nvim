@@ -10,6 +10,14 @@
 4. 首次启动会通过 `nvim-treesitter` 的 `install()` 在后台安装默认 parser 列表
 5. 运行 `:Mason` 手动安装 LSP / formatter / debugger 工具链
 
+### Java
+
+JDT LS 需要 JDK 21 或更高版本。运行 `:MasonInstall jdtls google-java-format checkstyle`，
+安装完成后重启 Neovim。
+打开 Java 文件会启动 Eclipse JDT LS，保存时由 Conform 调用 `google-java-format`。
+保存时也会从文件所在目录向上查找最近的 `checkstyle.xml` 或
+`config/checkstyle/checkstyle.xml`，找到规则后运行 Checkstyle。
+
 ## 日常更新
 
 ### 插件同步

@@ -55,6 +55,7 @@ return function()
           "gotmpl",
           "gowork",
           "html",
+          "java",
           "javascript",
           "jsdoc",
           "json",

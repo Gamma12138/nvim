@@ -49,7 +49,7 @@ autocmd("BufReadPost", {
 
 autocmd("FileType", {
   group = prog,
-  pattern = { "cs", "java", "kotlin", "php" },
+  pattern = { "cs", "kotlin", "php" },
   desc = "Use 4 spaces indent for some filetypes",
   callback = function()
     vim.bo.shiftwidth = 4
