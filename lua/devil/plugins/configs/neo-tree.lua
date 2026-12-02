@@ -186,6 +186,7 @@ local options = {
       leave_dirs_open = false, -- `false` closes auto expanded dirs, such as with `:Neotree reveal`
     },
     group_empty_dirs = true, -- when true, empty folders will be grouped together
+    scan_mode = "deep", -- Avoid losing sibling subtrees when grouping directories (neo-tree#2099).
     hijack_netrw_behavior = "open_current", -- netrw disabled, opening a directory opens within current window
     -- "open_default",  -- netrw disabled, opening a directory opens neo-tree
     -- in whatever position is specified in window.position
