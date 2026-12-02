@@ -82,9 +82,9 @@ return function()
       dependencies = {
         "nvim-telescope/telescope-fzf-native.nvim",
       },
-      opts = {
-        bar = {},
-      },
+      opts = function()
+        return require("devil.plugins.configs.dropbar")
+      end,
     },
 
     {
