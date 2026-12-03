@@ -86,6 +86,7 @@ local servers = {
   emmet_language_server = {},
   html = {},
   jdtls = { enabled = vim.fn.executable("jdtls") == 1 },
+  kotlin_lsp = {},
 
   hls = {
     settings = {

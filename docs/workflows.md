@@ -18,6 +18,12 @@ JDT LS 需要 JDK 21 或更高版本。运行 `:MasonInstall jdtls google-java-f
 保存时也会从文件所在目录向上查找最近的 `checkstyle.xml` 或
 `config/checkstyle/checkstyle.xml`，找到规则后运行 Checkstyle。
 
+### Kotlin
+
+运行 `:MasonInstall kotlin-lsp ktlint`，安装完成后重启 Neovim。
+在 Gradle 或 Maven 项目中打开 `.kt` 文件，等待首次导入和索引完成后即可使用跨文件跳转和补全。
+可用 `:checkhealth vim.lsp` 查看 JetBrains 官方服务器 `kotlin_lsp` 的连接状态。
+
 ## 日常更新
 
 ### 插件同步
