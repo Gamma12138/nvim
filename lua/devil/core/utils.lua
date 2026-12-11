@@ -293,8 +293,6 @@ function M.on_attach(client, bufnr)
   M.set_inlay_hints(client, bufnr)
 
   set_lsp_keymaps(bufnr)
-
-  vim.api.nvim_set_option_value("formatexpr", "v:lua.require'conform'.formatexpr()", { buf = bufnr })
 end
 
 M.capabilities = vim.lsp.protocol.make_client_capabilities()

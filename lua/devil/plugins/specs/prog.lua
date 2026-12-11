@@ -114,7 +114,17 @@ return function()
       },
       opts = require("devil.plugins.configs.fmt"),
       init = function()
-        vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+        local function formatexpr()
+          return require("conform").formatexpr({ lsp_format = "fallback" })
+        end
+
+        vim.o.formatexpr = formatexpr
+        vim.api.nvim_create_autocmd("LspAttach", {
+          group = vim.api.nvim_create_augroup("devil_conform", { clear = true }),
+          callback = function(ev)
+            vim.bo[ev.buf].formatexpr = formatexpr
+          end,
+        })
       end,
     },
 
