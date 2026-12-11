@@ -31,10 +31,8 @@ keymap("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 keymap("n", "<leader><leader>n", "<cmd> set nu! <CR>", { desc = "Toggle line number" })
 keymap("n", "<leader><leader>rn", "<cmd> set rnu! <CR>", { desc = "Toggle relative number" })
 
-keymap("n", "j", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true, desc = "Move down" })
-keymap("n", "k", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true, desc = "Move up" })
-keymap("n", "<Up>", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true, desc = "Move up" })
-keymap("n", "<Down>", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true, desc = "Move down" })
+keymap("n", { "j", "<Down>" }, 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true, desc = "Move down" })
+keymap("n", { "k", "<Up>" }, 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true, desc = "Move up" })
 
 keymap("n", "<leader>bf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
@@ -62,8 +60,7 @@ keymap("n", "<leader><Tab>c", "<cmd>tabclose<CR>", { desc = "Close tab" })
 keymap("n", "zo", "<CMD>foldopen<CR>", { desc = "Open fold" })
 keymap("n", "zc", "<CMD>foldclose<CR>", { desc = "Close fold" })
 
-keymap("t", "<ESC>", "<C-\\><C-n>", { desc = "Back to normal mode" })
-keymap("t", "<C-x>", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true), { desc = "Escape terminal mode" })
+keymap("t", { "<Esc>", "<C-x>" }, "<C-\\><C-n>", { desc = "Back to normal mode" })
 
 keymap("v", "<C-j>", "5j", { desc = "Five lines down" })
 keymap("v", "<C-k>", "5k", { desc = "Five lines up" })

@@ -109,7 +109,7 @@ init.lua
 
 ## 运行环境要求
 
-- Neovim `0.12+`
+- Neovim `0.13+`
 - `git`、`curl`、`tar`、`make`、可用的 C 编译器
 - `tree-sitter` CLI、`ripgrep`
 

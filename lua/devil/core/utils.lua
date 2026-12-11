@@ -190,17 +190,11 @@ function M.set_inlay_hints(client, bufnr)
     return
   end
 
-  -- Enabled only it supported
-  local ok = client:supports_method("textDocument/inlayHint")
-    or (client.server_capabilities and client.server_capabilities.inlayHintProvider)
-  if not ok then
+  if not client:supports_method("textDocument/inlayHint", bufnr) then
     return
   end
 
-  -- Enable inlay hint
-  pcall(function()
-    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-  end)
+  vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 end
 
 ---Jump to the next diagnostic and open a float for the new cursor location.
@@ -223,12 +217,10 @@ end
 
 ---@param bufnr number
 local function set_lsp_keymaps(bufnr)
-  local opts = { buffer = bufnr }
+  local opts = { buf = bufnr }
   local keymap = vim.keymap.set
 
-  keymap("n", "gD", function()
-    vim.lsp.buf.declaration({ reuse_win = true })
-  end, vim.tbl_extend("force", opts, { desc = "LSP declaration" }))
+  keymap("n", "gD", vim.lsp.buf.declaration, vim.tbl_extend("force", opts, { desc = "LSP declaration" }))
 
   keymap("n", "gd", function()
     local telescope_builtin = require("telescope.builtin")

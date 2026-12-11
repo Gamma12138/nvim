@@ -36,7 +36,7 @@ git clone https://github.com/yourname/nvim-lite.git ~/.config/nvim
 nvim  # bootstraps lazy.nvim on first run
 ```
 
-Requirements: Neovim `0.12+`, `git`, `curl`, `tar`, `make`, a C compiler,
+Requirements: Neovim `0.13+`, `git`, `curl`, `tar`, `make`, a C compiler,
 `tree-sitter` CLI, `ripgrep`.
 
 ## Layout

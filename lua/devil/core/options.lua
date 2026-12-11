@@ -4,7 +4,7 @@ vim.g.maplocalleader = " "
 local options = {
   backup = false, -- create a backup file
   clipboard = "unnamedplus", -- allows neovim to access the system clipboard
-  cmdheight = 0, -- use the 0.12 message UI and keep the command line hidden until needed
+  cmdheight = 0, -- keep the command line hidden until needed
   completeopt = { "menuone", "noselect" }, -- mostly just for cmp
   conceallevel = 0, -- so that `` is visiable in markdown files
   fileencoding = "utf-8", -- the encoding written to a file
@@ -20,6 +20,7 @@ local options = {
   splitbelow = true, -- force all horizontal splits to go below current window
   splitright = true, -- force all vertical splits to go the right of current window
   swapfile = false, -- creates a swapfile
+  switchbuf = { "useopen", "usetab", "uselast" }, -- reuse windows for LSP and quickfix jumps
   background = "dark", -- background style
   termguicolors = true, -- set term gui colors
   timeoutlen = 300, -- time to wait for a mapped sequence to complete (in milliseconds)
@@ -52,7 +53,7 @@ local options = {
 }
 
 for k, v in pairs(options) do
-  vim.opt[k] = v
+  vim.o[k] = v
 end
 
 -- vim.opt.shortmess = "ilmnrx" -- flags to shorten vim messages, see :help 'shortmess'

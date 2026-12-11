@@ -78,7 +78,7 @@ init.lua
   javascript、json、just、lua、make、markdown、markdown_inline、python、rust、
   sql、toml、tsx、typescript、xml、yaml、zig 等 parsers（完整列表见 core.lua）
 - 安装调用只在存在 UI 时执行，避免 headless 检查触发 parser 下载
-- 高亮由 Neovim core `vim.treesitter.start()` 启用（Neovim 0.12+ 内置 API）
+- 高亮由 Neovim 内置的 `vim.treesitter.start()` 启用
 - `nvim-ts-autotag` 使用自己的 `setup` 方式，不挂载到 `nvim-treesitter.configs`
 - `ts-inject.nvim` 仅依赖 Neovim 内置 `vim.treesitter` API
 

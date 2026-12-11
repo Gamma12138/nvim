@@ -20,6 +20,7 @@ vim.api.nvim_create_autocmd({ "BufWritePost" }, {
       upward = true,
       stop = root and vim.fs.dirname(root),
       type = "file",
+      follow = true,
     })[1]
     if rules then
       lint.try_lint("checkstyle", {

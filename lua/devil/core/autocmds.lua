@@ -13,7 +13,8 @@ autocmd("TermOpen", {
 autocmd("BufEnter", {
   group = commonAugroup,
   callback = function()
-    vim.opt.formatoptions = vim.opt.formatoptions - "o" + "r"
+    vim.opt_local.formatoptions:remove("o")
+    vim.opt_local.formatoptions:append("r")
   end,
   desc = "newlines with `o` do not continue comments",
 })
@@ -30,18 +31,20 @@ autocmd("FileType", {
 autocmd("TextYankPost", {
   group = commonAugroup,
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
   desc = "Highlight on yank",
 })
 
 autocmd("BufReadPost", {
   group = commonAugroup,
-  callback = function()
-    local mark = vim.api.nvim_buf_get_mark(0, '"')
-    local lcount = vim.api.nvim_buf_line_count(0)
-    if mark[1] > 0 and mark[1] <= lcount then
-      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+  callback = function(ev)
+    if not vim.api.nvim_win_is_valid(ev.win) or vim.api.nvim_win_get_buf(ev.win) ~= ev.buf then
+      return
+    end
+    local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
+    if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(ev.buf) then
+      vim.api.nvim_win_set_cursor(ev.win, mark)
     end
   end,
   desc = "Go to last loc when opening a buffer",

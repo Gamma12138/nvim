@@ -1,3 +1,5 @@
+assert(vim.fn.has("nvim-0.13") == 1, "nvim-lite requires Neovim 0.13 or newer")
+
 local utils = require("devil.core.utils")
 
 local lazy_path = ("%s/lazy/lazy.nvim"):format(vim.fn.stdpath("data"))

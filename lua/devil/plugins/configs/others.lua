@@ -41,7 +41,7 @@ M.gitsigns = {
     untracked = { text = "┆" },
   },
   on_attach = function(bufnr)
-    local opts = { buffer = bufnr }
+    local opts = { buf = bufnr }
     local keymap = vim.keymap.set
 
     keymap("n", "]c", function()
