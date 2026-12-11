@@ -6,7 +6,7 @@
 
 ```text
 init.lua
-  └─ devil.core.utils: bootstrap lazy.nvim
+  └─ bootstrap lazy.nvim
   └─ devil.core          (core/init.lua)
        ├─ devil.core.options    — 基础选项
        ├─ devil.core.autocmds   — 自动命令
@@ -47,9 +47,10 @@ init.lua
 ## keymaps 和 commands 组织
 
 - `lua/devil/core/keymaps.lua`：全局编辑器映射，启动后直接加载
-- `lua/devil/core/commands.lua`：用户命令定义
+- `lua/devil/core/commands.lua`：配置健康检查等用户命令
+- `:Format` 在 `configs/fmt.lua` 中定义，与格式化策略同处
 - 各插件的 keymap 在对应 `specs/*.lua` 的 `keys` 字段中声明
-- LSP keymap 在 `utils.on_attach()` 中按 buffer 注册
+- LSP keymap 在 `configs/lsp.lua` 的 `on_attach()` 中按 buffer 注册
 - gitsigns keymap 在 `configs/others.lua` 的 `on_attach` 中按 buffer 注册
 - 不维护集中式 keymap 模板或转换层
 
@@ -88,9 +89,9 @@ init.lua
 | 功能 | 配置位置 | 备注 |
 |------|----------|------|
 | LSP 服务器管理 | `configs/lsp.lua` + `configs/mason.lua` | rust_analyzer 由 rustaceanvim 接管；mason-lspconfig 不自动 enable，统一由本配置显式 `vim.lsp.config()` / `vim.lsp.enable()` |
-| LSP 按需启用 | `configs/lsp.lua` 循环内检查 `vim.fn.executable` | 未安装的服务器自动跳过，减少 checkhealth 噪音 |
+| LSP 按需启用 | `configs/lsp.lua` 循环内检查 `cmd` | 数组形式检查首个可执行文件；函数形式保留上游 `cmd`，按 buffer 的 `root_dir` 检查全局与项目本地二进制，缺失时返回 nil 跳过 |
 | 补全 | `configs/cmp.lua`（blink.cmp） | |
-| 格式化 | `configs/fmt.lua`（conform.nvim） | `<leader>f` 和 `<leader>bf` 统一走 conform，LSP fallback 使用 `lsp_format = "fallback"` |
+| 格式化 | `configs/fmt.lua`（conform.nvim） | `format()` 统一决定优先级：外部 formatter → LSP range/full formatting → 尾随空白清理；`:Format`、`<leader>f`、`<leader>bf`、`gq` 和保存钩子共用该策略 |
 | Lint | `configs/lint.lua`（nvim-lint） | |
 | 调试 | `configs/dap.lua` | |
 

@@ -7,8 +7,9 @@
 1. 确保满足[运行环境要求](../README.md#运行环境要求)
 2. 将仓库内容放到 `~/.config/nvim` 或软链接过去
 3. 运行 `nvim`，`lazy.nvim` 会自动 bootstrap
-4. 首次启动会通过 `nvim-treesitter` 的 `install()` 在后台安装默认 parser 列表
-5. 运行 `:Mason` 手动安装 LSP / formatter / debugger 工具链
+4. 运行 `:Lazy restore`，按 `lazy-lock.json` 还原已验证的插件版本
+5. 首次启动会通过 `nvim-treesitter` 的 `install()` 在后台安装默认 parser 列表
+6. 运行 `:Mason` 手动安装 LSP / formatter / debugger 工具链
 
 ### Java
 
@@ -26,13 +27,23 @@ JDT LS 需要 JDK 21 或更高版本。运行 `:MasonInstall jdtls google-java-f
 
 ## 日常更新
 
-### 插件同步
+### 插件版本对齐
+
+首次安装、切换分支或回到已验证版本时：
+
+```vim
+:Lazy restore
+```
+
+按 `lazy-lock.json` 还原插件版本，不更新插件。
+
+### 插件更新
 
 ```vim
 :Lazy sync
 ```
 
-更新后优先执行此命令，确保插件版本与 lock 文件一致。
+主动升级插件时使用，会安装缺失插件、清理未使用插件、更新版本并改写 `lazy-lock.json`。
 
 ### Treesitter Parser 更新
 
@@ -74,7 +85,8 @@ rumdl check README.md README.en.md docs/*.md
 |------|------|
 | `:Format` | 通过 conform.nvim 格式化当前 buffer |
 | `:ConfigHealth` | 运行配置级健康检查 |
-| `:Lazy sync` | 同步插件版本 |
+| `:Lazy restore` | 按锁文件还原插件版本 |
+| `:Lazy sync` | 安装、清理并更新插件 |
 | `:Lazy` | 打开 lazy.nvim 管理界面 |
 | `:Mason` | 管理 LSP / formatter / debugger 工具链 |
 | `:MasonUpdate` | 更新 Mason 已安装的工具 |
@@ -126,7 +138,7 @@ rumdl check README.md README.en.md docs/*.md
 
 如需消除，运行 `:Mason` 安装对应工具，或从 `configs/lsp.lua` 的 `servers` 表中移除不需要的服务器。
 
-### Lazy sync 后插件不工作
+### 插件更新后不工作
 
 处理顺序：
 

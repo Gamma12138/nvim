@@ -21,6 +21,11 @@ return function()
         { "<leader>fe", "<cmd>Neotree focus filesystem<CR>", desc = "Open file browser" },
       },
       opts = require("devil.plugins.configs.neo-tree"),
+      init = function()
+        -- neo-tree clears netrw's FileExplorer group during setup; netrw is disabled here,
+        -- so create the group first to keep v:errmsg free of E216.
+        vim.api.nvim_create_augroup("FileExplorer", { clear = false })
+      end,
     },
 
     {

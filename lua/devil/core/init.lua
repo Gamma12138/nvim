@@ -8,7 +8,7 @@ local function load_dotenv(path)
     local key, value = line:match("^([A-Za-z0-9_]+)=(.*)$")
     if key and value then
       value = value:gsub("^%s*", ""):gsub("%s*$", "")
-      value = value:gsub("^\"(.-)\"$", "%1")
+      value = value:gsub('^"(.-)"$', "%1")
       value = value:gsub("^'(.-)'$", "%1")
       vim.env[key] = value
     end

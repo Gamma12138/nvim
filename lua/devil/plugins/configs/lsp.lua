@@ -1,5 +1,3 @@
-local utils = require("devil.core.utils")
-
 ---Return whether the current machine is Linux on ARM64/AArch64.
 ---@return boolean
 local function is_linux_arm64()
@@ -41,10 +39,103 @@ if is_linux_arm64() then
   end
 end
 
-local capabilities = utils.capabilities
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem = {
+  documentationFormat = { "markdown", "plaintext" },
+  snippetSupport = true,
+  preselectSupport = true,
+  insertReplaceSupport = true,
+  labelDetailsSupport = true,
+  deprecatedSupport = true,
+  commitCharactersSupport = true,
+  tagSupport = { valueSet = { 1 } },
+  resolveSupport = {
+    properties = {
+      "documentation",
+      "detail",
+      "additionalTextEdits",
+    },
+  },
+}
+
 local has_blink, blink = pcall(require, "blink.cmp")
 if has_blink then
   capabilities = blink.get_lsp_capabilities(capabilities)
+end
+
+---Jump to the next diagnostic and open a float for the new cursor location.
+---@param count integer
+local function jump_diag(count)
+  vim.diagnostic.jump({
+    count = count,
+    on_jump = function(diagnostic)
+      if diagnostic then
+        vim.diagnostic.open_float({ border = "single", scope = "cursor" })
+      end
+    end,
+  })
+end
+
+---@param bufnr integer
+local function set_lsp_keymaps(bufnr)
+  ---@param mode string|string[]
+  ---@param lhs string
+  ---@param rhs string|function
+  ---@param desc string
+  local function map(mode, lhs, rhs, desc)
+    vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+  end
+
+  map("n", "gD", vim.lsp.buf.declaration, "LSP declaration")
+  map("n", "gd", function()
+    require("telescope.builtin").lsp_definitions(require("telescope.themes").get_cursor({ reuse_win = true }))
+  end, "LSP definition")
+  map("n", "K", vim.lsp.buf.hover, "LSP hover")
+  map("n", "gi", function()
+    require("telescope.builtin").lsp_implementations(require("telescope.themes").get_cursor({ reuse_win = true }))
+  end, "LSP implementation")
+  map("n", "<leader>ls", vim.lsp.buf.signature_help, "LSP signature help")
+  map("n", "<leader>D", function()
+    require("telescope.builtin").lsp_type_definitions(require("telescope.themes").get_cursor({ reuse_win = true }))
+  end, "LSP definition type")
+  map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "LSP code action")
+  map("n", "gr", function()
+    require("telescope.builtin").lsp_references(require("telescope.themes").get_cursor({ reuse_win = true }))
+  end, "LSP references")
+  map("n", "<leader>lf", function()
+    vim.diagnostic.open_float({ border = "single" })
+  end, "Floating diagnostic")
+  map("n", "[d", function()
+    jump_diag(-1)
+  end, "Goto prev")
+  map("n", "]d", function()
+    jump_diag(1)
+  end, "Goto next")
+  map("n", "<leader>ds", vim.diagnostic.setloclist, "Diagnostic setloclist")
+  map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
+  map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
+  map("n", "<leader>wl", function()
+    print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+  end, "List workspace folders")
+  map("n", "<leader>L", function()
+    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+    vim.lsp.inlay_hint.enable(not enabled, { bufnr = bufnr })
+  end, "Toggle LSP inlay hints")
+end
+
+---@param client vim.lsp.Client
+---@param bufnr integer
+local function set_inlay_hints(client, bufnr)
+  if client:supports_method("textDocument/inlayHint", bufnr) then
+    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+  end
+end
+
+---@param client vim.lsp.Client
+---@param bufnr integer
+local function on_attach(client, bufnr)
+  set_inlay_hints(client, bufnr)
+  set_lsp_keymaps(bufnr)
 end
 
 require("mason-lspconfig").setup({
@@ -80,11 +171,11 @@ local eslint_root_dir = vim.lsp.config.eslint.root_dir
 
 local servers = {
   bashls = {},
-  cssls = {},
+  cssls = { bin = "vscode-css-language-server" },
   cssmodules_ls = {},
   docker_language_server = {},
   emmet_language_server = {},
-  html = {},
+  html = { bin = "vscode-html-language-server" },
   jdtls = { enabled = vim.fn.executable("jdtls") == 1 },
   kotlin_lsp = {},
 
@@ -100,12 +191,18 @@ local servers = {
     },
   },
 
-  lemminx = {},
+  lemminx = {
+    settings = {
+      xml = {
+        format = { enabled = true },
+      },
+    },
+  },
   marksman = {},
   neocmake = {},
   nixd = {},
   ruff = {},
-  tailwindcss = {},
+  tailwindcss = { bin = "tailwindcss-language-server" },
   tombi = {},
 
   clangd = {
@@ -197,6 +294,7 @@ local servers = {
   },
 
   tsc = {
+    bin = "tsc",
     settings = {
       ["js/ts"] = {
         inlayHints = {
@@ -209,6 +307,7 @@ local servers = {
 
   -- Vue 3 forwards embedded TypeScript requests to a JS tsserver with the Vue plugin.
   ts_ls = {
+    bin = "typescript-language-server",
     enabled = vue_plugin ~= nil,
     filetypes = { "vue" },
     init_options = {
@@ -223,6 +322,7 @@ local servers = {
   },
 
   eslint = {
+    bin = "vscode-eslint-language-server",
     root_dir = function(bufnr, on_dir)
       eslint_root_dir(bufnr, function(root)
         local cmd = "vscode-eslint-language-server"
@@ -234,6 +334,7 @@ local servers = {
   },
 
   jsonls = {
+    bin = "vscode-json-language-server",
     settings = {
       json = {
         schemas = require("schemastore").json.schemas({ ignore = {} }),
@@ -262,6 +363,7 @@ local servers = {
   },
 
   svelte = {
+    bin = "svelteserver",
     settings = {
       typescript = {
         inlayHints = {
@@ -301,6 +403,7 @@ local servers = {
   },
 
   yamlls = {
+    bin = "yaml-language-server",
     settings = {
       yaml = {
         schemaStore = { enable = false, url = "" },
@@ -310,16 +413,30 @@ local servers = {
   },
 }
 
+---@param bin string
+---@param root_dir? string
+---@return boolean
+local function executable_available(bin, root_dir)
+  if vim.fn.executable(bin) == 1 then
+    return true
+  end
+  if not root_dir then
+    return false
+  end
+  return vim.fn.executable(vim.fs.joinpath(root_dir, "node_modules/.bin", bin)) == 1
+end
+
 for name, opts in pairs(servers) do
   local enabled = opts.enabled
+  local bin = opts.bin
   opts.enabled = nil
+  opts.bin = nil
 
   local should_enable = true
 
   if enabled == false then
     should_enable = false
   else
-    -- Skip servers whose executable is not available
     local cmd = opts.cmd
     if not cmd then
       local default_cfg = vim.lsp.config[name]
@@ -327,8 +444,17 @@ for name, opts in pairs(servers) do
         cmd = default_cfg.cmd
       end
     end
-    if cmd and type(cmd) == "table" and vim.fn.executable(cmd[1]) ~= 1 then
+
+    if type(cmd) == "table" and vim.fn.executable(cmd[1]) ~= 1 then
       should_enable = false
+    elseif type(cmd) == "function" and bin then
+      -- Keep the upstream cmd so project-local binaries in node_modules/.bin still work.
+      opts.cmd = function(dispatchers, config)
+        if not executable_available(bin, config and config.root_dir) then
+          return nil
+        end
+        return cmd(dispatchers, config)
+      end
     end
   end
 
@@ -338,13 +464,9 @@ for name, opts in pairs(servers) do
       opts.capabilities = capabilities
     end
 
-    -- Wrap on_attach to ensure core utils.on_attach is always called
     local original_on_attach = opts.on_attach
     opts.on_attach = function(client, bufnr)
-      -- Call the common setup (keymaps, inlay hints helper, etc.)
-      utils.on_attach(client, bufnr)
-
-      -- Call server-specific on_attach if it exists
+      on_attach(client, bufnr)
       if original_on_attach then
         original_on_attach(client, bufnr)
       end

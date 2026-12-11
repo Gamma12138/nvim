@@ -31,8 +31,7 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 │   │   ├── commands.lua
 │   │   ├── keymaps.lua
 │   │   ├── colorscheme.lua
-│   │   ├── diag.lua
-│   │   └── utils.lua
+│   │   └── diag.lua
 │   └── plugins/
 │       ├── init.lua             # 插件加载入口
 │       ├── specs/               # 插件声明
@@ -110,6 +109,7 @@ init.lua
 
 - Neovim `0.13+`
 - `git`、`curl`、`tar`、`make`、可用的 C 编译器
+- `cargo`（构建 blink.cmp 与 blink.pairs 的 Rust 模块）
 - `tree-sitter` CLI、`ripgrep`
 
 可选：SQLite 运行时支持（smart-open.nvim）、`fd`、`ast-grep`
@@ -138,7 +138,8 @@ ln -s ~/projects/nvim-lite ~/.config/nvim
 |------|------|
 | `:Format` | conform.nvim 格式化入口 |
 | `:ConfigHealth` | 配置级健康检查 |
-| `:Lazy sync` | 同步插件版本 |
+| `:Lazy restore` | 按 `lazy-lock.json` 还原插件版本 |
+| `:Lazy sync` | 安装、清理并更新插件 |
 | `:Mason` | 管理 LSP / formatter / debugger 工具链 |
 | `:TSUpdate` / `:TSInstall` | 安装、更新 treesitter parsers |
 | `:Neotree` | 切换文件树 |
@@ -147,6 +148,7 @@ ln -s ~/projects/nvim-lite ~/.config/nvim
 
 ```bash
 # Lua 静态检查
+stylua --check .
 selene lua init.lua
 
 # 文档格式检查

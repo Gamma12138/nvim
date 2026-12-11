@@ -4,13 +4,8 @@ local keymap = vim.keymap.set
 -- Remap space as leader key
 keymap("", "<space>", "<nop>", opts)
 
--- Magic search logic from nvim
-local enable_magic_search = true
-if enable_magic_search then
-  keymap({ "n", "v" }, "/", "/\\v", { remap = false, silent = false })
-else
-  keymap({ "n", "v" }, "/", "/", { remap = false, silent = false })
-end
+-- Use very magic search; keep the search prompt visible.
+keymap({ "n", "v" }, "/", "/\\v", { remap = false, silent = false })
 
 keymap("i", "<C-b>", "<ESC>^i", { desc = "Begging of line" })
 keymap("i", "<C-e>", "<End>", { desc = "End of line" })
@@ -33,10 +28,6 @@ keymap("n", "<leader><leader>rn", "<cmd> set rnu! <CR>", { desc = "Toggle relati
 
 keymap("n", { "j", "<Down>" }, 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true, desc = "Move down" })
 keymap("n", { "k", "<Up>" }, 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true, desc = "Move up" })
-
-keymap("n", "<leader>bf", function()
-  require("conform").format({ async = true, lsp_format = "fallback" })
-end, { desc = "Format buffer" })
 
 keymap("n", "<leader>bn", "<cmd> enew <CR>", { desc = "New buffer" })
 

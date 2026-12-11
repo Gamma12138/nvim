@@ -16,7 +16,6 @@
 
 local conditions = require("heirline.conditions")
 local utils = require("heirline.utils")
-local G_utils = require("devil.core.utils")
 
 -- ---------------------------------------------------------------------------
 -- Low-level layout primitives
@@ -30,6 +29,13 @@ local Space = { provider = "%2(%)" }
 
 ---A vertical-bar separator with surrounding spaces.
 local Separators = { provider = " | " }
+
+---Escape `%` so statusline format items are not evaluated in dynamic text.
+---@param text string
+---@return string
+local function escape_statusline(text)
+  return (text:gsub("%%", "%%%%"))
+end
 
 -- ---------------------------------------------------------------------------
 -- Color palette (extracted from current colorscheme)
@@ -187,12 +193,12 @@ local FileName = {
   flexible = 2,
   {
     provider = function(self)
-      return self.lfilename
+      return escape_statusline(self.lfilename)
     end,
   },
   {
     provider = function(self)
-      return vim.fn.pathshorten(self.lfilename)
+      return escape_statusline(vim.fn.pathshorten(self.lfilename))
     end,
   },
 }
@@ -324,11 +330,22 @@ local ScrollBar = {
 -- ---------------------------------------------------------------------------
 
 ---Show active LSP client names (e.g. " [gopls lua_ls]").
+local function get_lsp_info()
+  local clients = vim.lsp.get_clients({ bufnr = 0 })
+  if #clients == 0 then
+    return "No Active LSP"
+  end
+  local names = vim.tbl_map(function(client)
+    return client.name
+  end, clients)
+  return (" [%s]"):format(table.concat(names, " "))
+end
+
 local LSPActive = {
   condition = conditions.lsp_attached,
   update = { "LspAttach", "LspDetach" },
   provider = function()
-    return G_utils.get_lsp_info()
+    return get_lsp_info()
   end,
   hl = { fg = "green", bold = true },
 }
@@ -358,7 +375,7 @@ local Git = {
 
   {
     provider = function(self)
-      return " " .. self.status_dict.head
+      return " " .. escape_statusline(self.status_dict.head)
     end,
     hl = { bold = true },
   },
@@ -405,7 +422,7 @@ local Git = {
 local TerminalName = {
   provider = function()
     local tname, _ = vim.api.nvim_buf_get_name(0):gsub(".*:", "")
-    return " " .. tname
+    return " " .. escape_statusline(tname)
   end,
   hl = { fg = "blue", bold = true },
 }
@@ -417,7 +434,7 @@ local HelpFileName = {
   end,
   provider = function()
     local filename = vim.api.nvim_buf_get_name(0)
-    return vim.fn.fnamemodify(filename, ":t")
+    return escape_statusline(vim.fn.fnamemodify(filename, ":t"))
   end,
   hl = { fg = colors.blue },
 }

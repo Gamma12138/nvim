@@ -106,16 +106,23 @@ return function()
         {
           "<leader>f",
           function()
-            require("conform").format({ async = true, lsp_format = "fallback" })
+            require("devil.plugins.configs.fmt").format()
           end,
           mode = "",
           desc = "Format buffer",
         },
+        {
+          "<leader>bf",
+          function()
+            require("devil.plugins.configs.fmt").format()
+          end,
+          desc = "Format buffer",
+        },
       },
-      opts = require("devil.plugins.configs.fmt"),
+      opts = require("devil.plugins.configs.fmt").opts,
       init = function()
         local function formatexpr()
-          return require("conform").formatexpr({ lsp_format = "fallback" })
+          return require("devil.plugins.configs.fmt").formatexpr()
         end
 
         vim.o.formatexpr = formatexpr
@@ -141,70 +148,77 @@ return function()
       lazy = true,
       dependencies = {
         { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" } },
-        "theHamsta/nvim-dap-virtual-text",
+        { "theHamsta/nvim-dap-virtual-text", opts = {} },
       },
       keys = {
         {
-          "de",
-          function()
-            local dap = require("dap")
-            local dap_ui = require("dapui")
-            dap.close()
-            dap.terminate()
-            dap.repl.close()
-            dap_ui.close()
-            dap.clear_breakpoints()
-          end,
-          desc = "End debugger",
-        },
-        {
-          "dc",
+          "<leader>dc",
           function()
             require("dap").continue()
           end,
           desc = "Continue debug",
         },
         {
-          "dt",
+          "<leader>db",
           function()
             require("dap").toggle_breakpoint()
           end,
-          desc = "Set breakpoint",
+          desc = "Toggle breakpoint",
         },
         {
-          "dT",
+          "<leader>dB",
           function()
             require("dap").clear_breakpoints()
           end,
-          desc = "Clear breakpoint",
+          desc = "Clear all breakpoints",
         },
         {
-          "dj",
+          "<leader>dj",
           function()
             require("dap").step_over()
           end,
           desc = "Step over",
         },
         {
-          "dk",
+          "<leader>dk",
           function()
             require("dap").step_out()
           end,
           desc = "Step out",
         },
         {
-          "dl",
+          "<leader>dl",
           function()
             require("dap").step_into()
           end,
           desc = "Step into",
         },
         {
-          "dh",
+          "<leader>dh",
           function()
             require("dapui").eval()
           end,
           desc = "Popups dapUI eval",
+        },
+        {
+          "<leader>de",
+          function()
+            local dap = require("dap")
+            local dapui = require("dapui")
+
+            local function close_ui()
+              dap.close()
+              dap.repl.close()
+              dapui.close()
+            end
+
+            if dap.session() then
+              dap.terminate({ on_done = close_ui })
+            else
+              close_ui()
+            end
+          end,
+          desc = "End debugger",
         },
       },
       config = function()

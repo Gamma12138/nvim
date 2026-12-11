@@ -37,7 +37,8 @@ nvim  # bootstraps lazy.nvim on first run
 ```
 
 Requirements: Neovim `0.13+`, `git`, `curl`, `tar`, `make`, a C compiler,
-`tree-sitter` CLI, `ripgrep`.
+`cargo` (for the blink.cmp and blink.pairs Rust modules), `tree-sitter` CLI,
+`ripgrep`.
 
 ## Layout
 
@@ -70,13 +71,15 @@ and responsibilities.
 |---------|---------|
 | `:Format` | conform.nvim formatter entry |
 | `:ConfigHealth` | config-level health check |
-| `:Lazy sync` | sync plugin versions |
+| `:Lazy restore` | restore plugin versions from `lazy-lock.json` |
+| `:Lazy sync` | install, clean, and update plugins |
 | `:Mason` | manage LSP / formatter / debugger toolchains |
 | `:TSUpdate` / `:TSInstall` | install, update treesitter parsers |
 
 ## Local Checks
 
 ```bash
+stylua --check .
 selene lua init.lua
 rumdl fmt README.md README.en.md docs/*.md
 rumdl check README.md README.en.md docs/*.md
