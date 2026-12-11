@@ -49,10 +49,6 @@ local function setup_colors()
     orange = utils.get_highlight("Number").fg,
     purple = utils.get_highlight("Include").fg,
     cyan = utils.get_highlight("Constant").fg,
-    diag_warn = utils.get_highlight("DiagnosticWarn").fg,
-    diag_error = utils.get_highlight("DiagnosticError").fg,
-    diag_hint = utils.get_highlight("DiagnosticHint").fg,
-    diag_info = utils.get_highlight("DiagnosticInfo").fg,
     diff_del = utils.get_highlight("DiffRemoved").fg,
     diff_add = utils.get_highlight("DiffAdded").fg,
     diff_change = utils.get_highlight("DiffFile").fg,
@@ -338,51 +334,11 @@ local LSPActive = {
 }
 
 ---Diagnostic counts with color-coded icons.
----Only renders when diagnostics exist (`condition`).
 local Diagnostics = {
-  condition = conditions.has_diagnostics,
-
-  static = {
-    error_icon = (vim.fn.sign_getdefined("DiagnosticSignError")[1] or { text = "E" }).text,
-    warn_icon = (vim.fn.sign_getdefined("DiagnosticSignWarn")[1] or { text = "W" }).text,
-    info_icon = (vim.fn.sign_getdefined("DiagnosticSignInfo")[1] or { text = "I" }).text,
-    hint_icon = (vim.fn.sign_getdefined("DiagnosticSignHint")[1] or { text = "H" }).text,
-  },
-
-  ---Count diagnostics by severity on every render.
-  init = function(self)
-    self.errors = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
-    self.warnings = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.WARN })
-    self.hints = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.HINT })
-    self.info = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.INFO })
+  provider = function()
+    return vim.diagnostic.status()
   end,
-
   update = { "DiagnosticChanged", "BufEnter" },
-
-  {
-    provider = function(self)
-      return self.errors > 0 and (self.error_icon .. self.errors .. " ")
-    end,
-    hl = { fg = "diag_error" },
-  },
-  {
-    provider = function(self)
-      return self.warnings > 0 and (self.warn_icon .. self.warnings .. " ")
-    end,
-    hl = { fg = "diag_warn" },
-  },
-  {
-    provider = function(self)
-      return self.info > 0 and (self.info_icon .. self.info .. " ")
-    end,
-    hl = { fg = "diag_info" },
-  },
-  {
-    provider = function(self)
-      return self.hints > 0 and (self.hint_icon .. self.hints)
-    end,
-    hl = { fg = "diag_hint" },
-  },
 }
 
 -- ---------------------------------------------------------------------------
