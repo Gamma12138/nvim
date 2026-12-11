@@ -137,33 +137,10 @@ return function()
     },
 
     {
-      "nvim-neotest/neotest",
-      dependencies = {
-        "antoinemadec/FixCursorHold.nvim",
-        "nvim-neotest/nvim-nio",
-        "nvim-neotest/neotest-python",
-        "nvim-neotest/neotest-jest",
-        "nvim-neotest/neotest-go",
-      },
-      keys = {
-        {
-          "<leader>tt",
-          function()
-            require("neotest").summary.toggle()
-          end,
-          desc = "Toggle test summary",
-        },
-      },
-      opts = function()
-        return require("devil.plugins.configs.neotest")
-      end,
-    },
-
-    {
       "mfussenegger/nvim-dap",
       lazy = true,
       dependencies = {
-        "rcarriga/nvim-dap-ui",
+        { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" } },
         "theHamsta/nvim-dap-virtual-text",
       },
       keys = {

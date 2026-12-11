@@ -33,14 +33,14 @@ init.lua
 - **core**：不依赖任何插件的基础配置；处理 Neovim 原生能力
 - **specs**：声明插件依赖、`opts`、`config` 函数和插件触发 keymap，**不做具体 setup**
 - **configs**：具体的 `setup()` 调用和选项拼装；按功能域进一步拆分
-  （如 lsp / fmt / lint / dap / neotest）
+  （如 lsp / fmt / lint / dap）
 
 ## 插件分组规则
 
 | spec 文件 | 覆盖范围 |
 |-----------|----------|
 | `specs/core.lua` | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
-| `specs/prog.lua` | blink.cmp、conform.nvim、nvim-lint、neotest、nvim-dap、rustaceanvim、lazydev |
+| `specs/prog.lua` | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
 | `specs/telescope.lua` | telescope.nvim、smart-open.nvim 及各 telescope 扩展 |
 | `specs/ui.lua` | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
 
@@ -65,7 +65,6 @@ init.lua
 | neo-tree.nvim | telescope-file-browser.nvim | 常驻侧边栏覆盖临时文件浏览 |
 | conform.nvim `<leader>bf` | `vim.lsp.buf.format` | 统一走 conform 格式化入口 |
 | dropbar.nvim（独立 winbar） | heirline 的 winbar | dropbar 自己管理 breadcrumb |
-| rustaceanvim.neotest | neotest-rust | rustaceanvim 自带更准确的 adapter |
 
 ## Treesitter 策略
 
@@ -94,7 +93,6 @@ init.lua
 | 补全 | `configs/cmp.lua`（blink.cmp） | |
 | 格式化 | `configs/fmt.lua`（conform.nvim） | `<leader>f` 和 `<leader>bf` 统一走 conform，LSP fallback 使用 `lsp_format = "fallback"` |
 | Lint | `configs/lint.lua`（nvim-lint） | |
-| 测试 | `configs/neotest.lua` | Rust 测试使用 `rustaceanvim.neotest` adapter |
 | 调试 | `configs/dap.lua` | |
 
 ## 稳定约定 vs 当前实现细节

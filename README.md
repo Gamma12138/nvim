@@ -7,7 +7,7 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 ## 项目定位
 
 - 不追求最少插件，而是追求配置分层清楚、链路完整
-- LSP、补全、格式化、lint、测试、调试都有完整链路
+- LSP、补全、格式化、lint、调试都有完整链路
 - 尽量回到上游原生接口，不长期维护兼容层
 - 插件升级时优先直接迁移，不叠旧版 fallback
 
@@ -37,7 +37,7 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 │       ├── init.lua             # 插件加载入口
 │       ├── specs/               # 插件声明
 │       │   ├── core.lua         # treesitter、mason、LSP 基础
-│       │   ├── prog.lua         # blink.cmp、conform、lint、neotest、dap
+│       │   ├── prog.lua         # blink.cmp、conform、lint、dap
 │       │   ├── telescope.lua    # telescope 及扩展
 │       │   └── ui.lua           # neo-tree、heirline、cokeline、dropbar 等
 │       └── configs/             # 各插件具体配置实现
@@ -46,7 +46,6 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 │           ├── cmp.lua
 │           ├── fmt.lua
 │           ├── lint.lua
-│           ├── neotest.lua
 │           ├── dap.lua
 │           ├── telescope.lua
 │           ├── neo-tree.lua
@@ -96,7 +95,7 @@ init.lua
 | spec 文件 | 覆盖范围 |
 |-----------|----------|
 | core | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
-| prog | blink.cmp、conform.nvim、nvim-lint、neotest、nvim-dap、rustaceanvim、lazydev |
+| prog | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
 | telescope | telescope.nvim、smart-open.nvim 及各扩展 |
 | ui | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
 

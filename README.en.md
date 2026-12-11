@@ -17,7 +17,7 @@ is the authoritative source with full details. Deep dives are in [docs/](docs/):
 ## What This Repo Is
 
 - Not minimal in plugin count; focused on clean layering and complete toolchains
-- Full LSP / completion / formatting / lint / testing / debugging workflows
+- Full LSP / completion / formatting / lint / debugging workflows
 - Prefers upstream-native APIs; no long-lived compatibility layers
 - Migrates directly on breaking changes instead of stacking fallbacks
 
