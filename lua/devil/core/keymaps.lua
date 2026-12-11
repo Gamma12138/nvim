@@ -44,10 +44,24 @@ keymap("n", "<leader>wv", ":vsp<CR>", { desc = "Split window vertically" })
 keymap("n", "<leader>wh", ":sp<CR>", { desc = "Split window horizontally" })
 keymap("n", "<leader>wc", "<C-w>c", { desc = "Close picked split window" })
 keymap("n", "<leader>wo", "<C-w>o", { desc = "Close other split window" })
-keymap("n", "<leader>w,", ":vertical resize -10<CR>", { desc = "Reduce vertical window size" })
-keymap("n", "<leader>w.", ":vertical resize +10<CR>", { desc = "Increase vertical window size" })
-keymap("n", "<leader>wj", ":horizontal resize -5<CR>", { desc = "Reduce horizontal window size" })
-keymap("n", "<leader>wk", ":horizontal resize +5<CR>", { desc = "Increase vertical window size" })
+local function resize_width(delta)
+  return function()
+    local width = math.max(1, vim.api.nvim_win_get_width(0) + delta)
+    vim.api.nvim_win_resize(0, width, -1, { anchor = "left" })
+  end
+end
+
+local function resize_height(delta)
+  return function()
+    local height = math.max(1, vim.api.nvim_win_get_height(0) + delta)
+    vim.api.nvim_win_resize(0, -1, height, { anchor = "top" })
+  end
+end
+
+keymap("n", "<leader>w,", resize_width(-10), { desc = "Decrease window width" })
+keymap("n", "<leader>w.", resize_width(10), { desc = "Increase window width" })
+keymap("n", "<leader>wj", resize_height(-5), { desc = "Decrease window height" })
+keymap("n", "<leader>wk", resize_height(5), { desc = "Increase window height" })
 keymap("n", "<leader>w=", "<C-w>=", { desc = "Make split windows equal in size" })
 
 keymap("n", "<leader><Tab>s", "<cmd>tab split<CR>", { desc = "Split window use tab" })
