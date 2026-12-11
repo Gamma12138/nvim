@@ -118,10 +118,10 @@ init.lua
 
 ```bash
 # 方式一：直接使用
-git clone https://github.com/yourname/nvim-lite.git ~/.config/nvim
+git clone git@github.com:Gamma12138/nvim.git ~/.config/nvim
 
 # 方式二：保留目录名并软链接
-git clone https://github.com/yourname/nvim-lite.git ~/projects/nvim-lite
+git clone git@github.com:Gamma12138/nvim.git ~/projects/nvim-lite
 ln -s ~/projects/nvim-lite ~/.config/nvim
 ```
 

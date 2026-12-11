@@ -32,7 +32,7 @@ is the authoritative source with full details. Deep dives are in [docs/](docs/):
 ## Quick Start
 
 ```bash
-git clone https://github.com/yourname/nvim-lite.git ~/.config/nvim
+git clone git@github.com:Gamma12138/nvim.git ~/.config/nvim
 nvim  # bootstraps lazy.nvim on first run
 ```
 
