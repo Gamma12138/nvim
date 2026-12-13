@@ -103,17 +103,6 @@ return function()
     },
 
     {
-      "windwp/nvim-ts-autotag",
-      lazy = false,
-      opts = {
-        opts = {
-          enable_rename = true,
-          enable_close = true,
-          enable_close_on_slash = true,
-        },
-      },
-    },
-    {
       "mason-org/mason.nvim",
       lazy = false,
       dependencies = {

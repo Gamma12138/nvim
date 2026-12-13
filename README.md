@@ -86,7 +86,6 @@ init.lua
   json、just、lua、make、markdown、markdown_inline、python、rust、sql、toml、
   tsx、typescript、zig 等 parsers
 - 高亮由 Neovim core `vim.treesitter.start()` 启用
-- `nvim-ts-autotag` 使用自己的 setup 方式
 - **不保留旧 `nvim-treesitter.configs.setup` 兼容层**
 
 ### 插件分组
