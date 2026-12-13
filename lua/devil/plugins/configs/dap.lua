@@ -1,150 +1,15 @@
-local dap = require("dap")
-local dapui = require("dapui")
-
-require("mason-nvim-dap").setup({
-  automatic_installation = false,
-  handlers = {},
-  ensure_installed = {},
-})
-
-dap.configurations.cpp = {
-  {
-    name = "Launch",
-    type = "codelldb",
-    program = function()
-      return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-    end,
-    cwd = "${workspaceFolder}",
-    stopOnEntry = false,
-    args = {},
-    request = "launch",
-  },
-}
-
-dap.configurations.c = dap.configurations.cpp
-dap.configurations.rust = dap.configurations.cpp
-dap.configurations.zig = dap.configurations.cpp
-
-dapui.setup({
-  icons = { expanded = "", collapsed = "", current_frame = "" },
-  wrap = false,
-  mappings = {
-    -- Use a table to apply multiple mappings
-    expand = { "<CR>", "<2-LeftMouse>" },
-    open = "o",
-    remove = "d",
-    edit = "e",
-    repl = "r",
-    toggle = "t",
-  },
-  element_mappings = {
-    scopes = {
-      open = "<CR>",
-      edit = "e",
-      expand = "o",
-      repl = "r",
-    },
-  },
-  expand_lines = true,
-  force_buffers = true,
-  layouts = {
-    {
-      elements = {
-        { id = "scopes", size = 0.4 },
-        "stacks",
-        "watches",
-        "breakpoints",
-        "console",
-      },
-      size = 0.35, -- 40 columns
-      position = "left",
-    },
-    {
-      elements = {
-        "repl",
-      },
-      size = 0.25, -- %25 of total lines
-      position = "bottom",
-    },
-  },
-  floating = {
-    max_height = nil, -- These can be integers or a float between 0 and 1.
-    max_width = nil, -- Floats will be treated as percentage of your screen.
-    border = "single", -- Border style. Can be "single", "double" or "rounded"
-    mappings = {
-      close = { "q", "<Esc>" },
-    },
-  },
-  controls = {
-    enabled = true,
-    element = "repl",
-    icons = {
-      pause = "",
-      play = "",
-      step_into = "",
-      step_over = "",
-      step_out = "",
-      step_back = "",
-      run_last = "",
-      terminate = "",
-      disconnect = "",
-    },
-  },
-  render = {
-    max_type_length = nil, -- Can be integer or nil.
-    max_value_lines = 100, -- Can be integer or nil.
-    indent = 1,
-  },
-})
-
-dap.listeners.before.attach.dapui_config = function()
-  dapui.open()
-end
-dap.listeners.before.launch.dapui_config = function()
-  dapui.open()
-end
-dap.listeners.before.event_terminated.dapui_config = function()
-  dapui.close()
-end
-dap.listeners.before.event_exited.dapui_config = function()
-  dapui.close()
-end
+require("mason-nvim-dap").setup({ handlers = {} })
 
 vim.api.nvim_set_hl(0, "DapBreakpoint", { ctermbg = 0, fg = "#993939", bg = "#31353f" })
 vim.api.nvim_set_hl(0, "DapLogPoint", { ctermbg = 0, fg = "#61afef", bg = "#31353f" })
 vim.api.nvim_set_hl(0, "DapStopped", { ctermbg = 0, fg = "#98c379", bg = "#31353f" })
 
-vim.fn.sign_define("DapBreakpoint", {
-  text = "󰝥",
-  texthl = "DapBreakpoint",
-  linehl = "DapBreakpoint",
-  numhl = "DapBreakpoint",
-})
+local function define_sign(name, text, highlight)
+  vim.fn.sign_define(name, { text = text, texthl = highlight, linehl = highlight, numhl = highlight })
+end
 
-vim.fn.sign_define("DapBreakpointCondition", {
-  text = "󰟃",
-  texthl = "DapBreakpoint",
-  linehl = "DapBreakpoint",
-  numhl = "DapBreakpoint",
-})
-
-vim.fn.sign_define("DapBreakpointRejected", {
-  text = "",
-  texthl = "DapBreakpoint",
-  linehl = "DapBreakpoint",
-  numhl = "DapBreakpoint",
-})
-
-vim.fn.sign_define("DapLogPoint", {
-  text = "",
-  texthl = "DapLogPoint",
-  linehl = "DapLogPoint",
-  numhl = "DapLogPoint",
-})
-
-vim.fn.sign_define("DapStopped", {
-  text = "",
-  texthl = "DapStopped",
-  linehl = "DapStopped",
-  numhl = "DapStopped",
-})
+define_sign("DapBreakpoint", "󰝥", "DapBreakpoint")
+define_sign("DapBreakpointCondition", "󰟃", "DapBreakpoint")
+define_sign("DapBreakpointRejected", "", "DapBreakpoint")
+define_sign("DapLogPoint", "", "DapLogPoint")
+define_sign("DapStopped", "", "DapStopped")

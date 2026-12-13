@@ -107,7 +107,6 @@ return function()
       lazy = false,
       dependencies = {
         "mason-org/mason-lspconfig.nvim",
-        { "jay-babu/mason-nvim-dap.nvim", cmd = { "DapInstall", "DapUninstall" } },
         "rshkarin/mason-nvim-lint",
       },
       cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate" },

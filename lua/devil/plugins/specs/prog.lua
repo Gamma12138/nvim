@@ -105,81 +105,23 @@ return function()
 
     {
       "mfussenegger/nvim-dap",
-      lazy = true,
-      dependencies = {
-        { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" } },
-        { "theHamsta/nvim-dap-virtual-text", opts = {} },
-      },
+      dependencies = { "jay-babu/mason-nvim-dap.nvim" },
+      cmd = { "DapInstall", "DapUninstall", "DapContinue", "DapToggleRepl" },
       keys = {
-        {
-          "<leader>dc",
-          function()
-            require("dap").continue()
-          end,
-          desc = "Continue debug",
-        },
-        {
-          "<leader>db",
-          function()
-            require("dap").toggle_breakpoint()
-          end,
-          desc = "Toggle breakpoint",
-        },
-        {
-          "<leader>dB",
-          function()
-            require("dap").clear_breakpoints()
-          end,
-          desc = "Clear all breakpoints",
-        },
-        {
-          "<leader>dj",
-          function()
-            require("dap").step_over()
-          end,
-          desc = "Step over",
-        },
-        {
-          "<leader>dk",
-          function()
-            require("dap").step_out()
-          end,
-          desc = "Step out",
-        },
-        {
-          "<leader>dl",
-          function()
-            require("dap").step_into()
-          end,
-          desc = "Step into",
-        },
+        { "<leader>dc", "<cmd>DapContinue<CR>", desc = "Continue debug" },
+        { "<leader>db", "<cmd>DapToggleBreakpoint<CR>", desc = "Toggle breakpoint" },
+        { "<leader>dB", "<cmd>DapClearBreakpoints<CR>", desc = "Clear all breakpoints" },
+        { "<leader>dj", "<cmd>DapStepOver<CR>", desc = "Step over" },
+        { "<leader>dk", "<cmd>DapStepOut<CR>", desc = "Step out" },
+        { "<leader>dl", "<cmd>DapStepInto<CR>", desc = "Step into" },
         {
           "<leader>dh",
           function()
-            require("dapui").eval()
+            require("dap.ui.widgets").hover()
           end,
-          desc = "Popups dapUI eval",
+          desc = "Evaluate expression under cursor",
         },
-        {
-          "<leader>de",
-          function()
-            local dap = require("dap")
-            local dapui = require("dapui")
-
-            local function close_ui()
-              dap.close()
-              dap.repl.close()
-              dapui.close()
-            end
-
-            if dap.session() then
-              dap.terminate({ on_done = close_ui })
-            else
-              close_ui()
-            end
-          end,
-          desc = "End debugger",
-        },
+        { "<leader>de", "<cmd>DapTerminate<CR>", desc = "End debugger" },
       },
       config = function()
         require("devil.plugins.configs.dap")
