@@ -182,8 +182,6 @@ local servers = {
   hls = {
     settings = {
       haskell = {
-        formattingProvider = "ormolu",
-        cabalFormattingProvider = "cabalfmt",
         plugin = {
           stan = { globalOn = false },
         },
