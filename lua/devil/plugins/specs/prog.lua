@@ -17,7 +17,6 @@ return function()
     {
       "saghen/blink.pairs",
       dependencies = "saghen/blink.lib",
-      version = "0.7.*",
       lazy = false,
       build = function()
         require("blink.pairs").build():wait()
