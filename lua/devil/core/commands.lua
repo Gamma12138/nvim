@@ -45,16 +45,13 @@ vim.api.nvim_create_user_command("ConfigHealth", function()
     end
   end
 
-  local has_telescope, telescope = pcall(require, "telescope")
-  if has_telescope then
-    local ok_ext, err_ext = pcall(telescope.load_extension, "smart_open")
-    if ok_ext then
-      report("OK", "telescope extension loaded: smart_open")
-    else
-      report("WARN", ("telescope extension failed: smart_open (%s)"):format(err_ext))
-    end
+  local has_builtin, builtin = pcall(require, "telescope.builtin")
+  if not has_builtin then
+    report("ERR", ("telescope.builtin failed to load: %s"):format(builtin))
+  elseif type(builtin.find_files) ~= "function" then
+    report("ERR", "telescope.builtin.find_files unavailable")
   else
-    report("ERR", "telescope module not available")
+    report("OK", "telescope.builtin.find_files available")
   end
 
   vim.notify(

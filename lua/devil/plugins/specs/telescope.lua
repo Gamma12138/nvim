@@ -2,31 +2,17 @@ return function()
   return {
     {
       "nvim-telescope/telescope.nvim",
+      branch = "next",
       lazy = false,
-      dependencies = {
-        "nvim-lua/plenary.nvim",
-        "debugloop/telescope-undo.nvim",
-        "Marskey/telescope-sg",
-        "nvim-telescope/telescope-project.nvim",
-        { "nvim-telescope/telescope-fzf-native.nvim", build = "CC=clang make" },
-      },
       cmd = "Telescope",
       keys = {
-        {
-          "<leader>ff",
-          function()
-            require("telescope").extensions.smart_open.smart_open()
-          end,
-          desc = "Find files",
-        },
+        { "<leader>ff", "<cmd> Telescope find_files <CR>", desc = "Find files" },
         { "<leader>fa", "<cmd> Telescope find_files follow=true no_ignore=true hidden=true <CR>", desc = "Find all" },
         { "<leader>fw", "<cmd> Telescope live_grep <CR>", desc = "Live grep" },
         { "<leader>fb", "<cmd> Telescope buffers <CR>", desc = "Find buffers" },
         { "<leader>fh", "<cmd> Telescope help_tags <CR>", desc = "Help page" },
         { "<leader>fo", "<cmd> Telescope oldfiles <CR>", desc = "Find oldfiles" },
         { "<leader>fz", "<cmd> Telescope current_buffer_fuzzy_find <CR>", desc = "Find in current buffer" },
-        { "<leader>fp", "<cmd> Telescope project <CR>", desc = "Find recently projects" },
-        { "<leader>sg", "<cmd> Telescope ast_grep <CR>", desc = "Use ast-grep to search" },
         { "<leader>cm", "<cmd> Telescope git_commits <CR>", desc = "Git commits" },
         { "<leader>gt", "<cmd> Telescope git_status <CR>", desc = "Git status" },
         { "<leader>ma", "<cmd> Telescope marks <CR>", desc = "telescope bookmarks" },
@@ -34,24 +20,6 @@ return function()
       opts = function()
         return require("devil.plugins.configs.telescope")
       end,
-      config = function(_, opts)
-        local telescope = require("telescope")
-        telescope.setup(opts)
-        for _, name in ipairs({ "fzf", "project", "undo", "ast_grep", "smart_open" }) do
-          local ok, err = pcall(telescope.load_extension, name)
-          if not ok then
-            vim.notify(("telescope extension '%s' load failed: %s"):format(name, err), vim.log.levels.WARN)
-          end
-        end
-      end,
-    },
-
-    {
-      "danielfalk/smart-open.nvim",
-      dependencies = {
-        "kkharji/sqlite.lua",
-        { "nvim-telescope/telescope-fzf-native.nvim", build = "CC=clang make" },
-      },
     },
   }
 end

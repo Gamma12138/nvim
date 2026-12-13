@@ -84,9 +84,6 @@ return function()
     {
       "Bekaboo/dropbar.nvim",
       event = "LspAttach",
-      dependencies = {
-        "nvim-telescope/telescope-fzf-native.nvim",
-      },
       opts = function()
         return require("devil.plugins.configs.dropbar")
       end,

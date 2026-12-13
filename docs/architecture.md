@@ -41,7 +41,7 @@ init.lua
 |-----------|----------|
 | `specs/core.lua` | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
 | `specs/prog.lua` | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
-| `specs/telescope.lua` | telescope.nvim、smart-open.nvim 及各 telescope 扩展 |
+| `specs/telescope.lua` | telescope.nvim（`next` 分支）及内置选择器映射 |
 | `specs/ui.lua` | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
 
 ## keymaps 和 commands 组织

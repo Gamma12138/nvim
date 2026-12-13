@@ -37,7 +37,7 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 │       ├── specs/               # 插件声明
 │       │   ├── core.lua         # treesitter、mason、LSP 基础
 │       │   ├── prog.lua         # blink.cmp、conform、lint、dap
-│       │   ├── telescope.lua    # telescope 及扩展
+│       │   ├── telescope.lua    # telescope 内置选择器
 │       │   └── ui.lua           # neo-tree、heirline、cokeline、dropbar 等
 │       └── configs/             # 各插件具体配置实现
 │           ├── lsp.lua
@@ -94,7 +94,7 @@ init.lua
 |-----------|----------|
 | core | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
 | prog | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
-| telescope | telescope.nvim、smart-open.nvim 及各扩展 |
+| telescope | telescope.nvim（`next` 分支） |
 | ui | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
 
 ### Keymap 策略
@@ -111,7 +111,7 @@ init.lua
 - `cargo`（构建 blink.cmp 与 blink.pairs 的 Rust 模块）
 - `tree-sitter` CLI、`ripgrep`
 
-可选：SQLite 运行时支持（smart-open.nvim）、`fd`、`ast-grep`
+可选工具为 `fd`
 
 ## 安装
 
