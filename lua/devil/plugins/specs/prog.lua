@@ -26,7 +26,16 @@ return function()
           -- Keep the existing insert-mode shortcut for the beginning of the line.
           wrap = { ["<C-b>"] = false },
         },
+        highlights = {
+          -- Delegate rainbow delimiter coloring to rainbow-delimiters.nvim while keeping matchparen.
+          groups = {},
+        },
       },
+    },
+
+    {
+      "HiPhish/rainbow-delimiters.nvim",
+      event = { "BufReadPost", "BufNewFile" },
     },
 
     {

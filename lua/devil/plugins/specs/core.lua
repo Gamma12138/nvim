@@ -39,6 +39,7 @@ return function()
           "bash",
           "c",
           "c_sharp",
+          "commonlisp",
           "cpp",
           "css",
           "dockerfile",
