@@ -158,7 +158,6 @@ return function()
         "mason-org/mason-lspconfig.nvim",
         "rshkarin/mason-nvim-lint",
       },
-      cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate" },
       opts = require("devil.plugins.configs.mason"),
     },
 
@@ -255,13 +254,6 @@ return function()
             Snacks.profiler.startup({})
           end,
           desc = "Startup Profiler",
-        },
-        {
-          "<leader>nh",
-          function()
-            Snacks.notifier.show_history()
-          end,
-          desc = "Notification History",
         },
         {
           "<leader>N",

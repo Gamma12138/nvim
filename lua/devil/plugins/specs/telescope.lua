@@ -3,7 +3,6 @@ return function()
     {
       "nvim-telescope/telescope.nvim",
       branch = "next",
-      lazy = false,
       cmd = "Telescope",
       keys = {
         { "<leader>ff", "<cmd> Telescope find_files <CR>", desc = "Find files" },

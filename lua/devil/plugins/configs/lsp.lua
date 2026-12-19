@@ -214,7 +214,7 @@ local servers = {
           ParameterNames = true,
           DeducedTypes = true,
         },
-        fallbackFlags = { "-std=c++20" },
+        fallbackFlags = { "-std=c++23" },
       },
     },
   },
@@ -333,9 +333,12 @@ local servers = {
 
   jsonls = {
     bin = "vscode-json-language-server",
+    before_init = function(_, new_config)
+      new_config.settings.json.schemas = new_config.settings.json.schemas or {}
+      vim.list_extend(new_config.settings.json.schemas, require("schemastore").json.schemas())
+    end,
     settings = {
       json = {
-        schemas = require("schemastore").json.schemas({ ignore = {} }),
         validate = { enable = true },
         format = { enable = true },
       },
@@ -402,10 +405,13 @@ local servers = {
 
   yamlls = {
     bin = "yaml-language-server",
+    before_init = function(_, new_config)
+      new_config.settings.yaml.schemas =
+        vim.tbl_deep_extend("force", new_config.settings.yaml.schemas or {}, require("schemastore").yaml.schemas())
+    end,
     settings = {
       yaml = {
         schemaStore = { enable = false, url = "" },
-        schemas = require("schemastore").yaml.schemas(),
       },
     },
   },

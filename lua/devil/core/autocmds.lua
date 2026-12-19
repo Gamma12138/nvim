@@ -19,15 +19,6 @@ autocmd("BufEnter", {
   desc = "newlines with `o` do not continue comments",
 })
 
-autocmd("FileType", {
-  group = commonAugroup,
-  pattern = { "nvim-docs-view" },
-  desc = "Auto disable side line number for some filetypes",
-  callback = function()
-    vim.opt_local.number = false
-  end,
-})
-
 autocmd("TextYankPost", {
   group = commonAugroup,
   callback = function()

@@ -1,36 +1,5 @@
 local M = {}
 
-M.blankline = {
-  exclude = {
-    filetypes = {
-      "null-ls-info",
-      "dashboard",
-      "packer",
-      "terminal",
-      "help",
-      "log",
-      "markdown",
-      "TelescopePrompt",
-      "mason",
-      "mason-lspconfig",
-      "lspinfo",
-      "toggleterm",
-      "text",
-      "checkhealth",
-      "man",
-      "gitcommit",
-      "TelescopePrompt",
-      "TelescopeResults",
-    },
-    buftypes = {
-      "terminal",
-      "nofile",
-      "quickfix",
-      "prompt",
-    },
-  },
-}
-
 M.gitsigns = {
   signs = {
     add = { text = "│" },
@@ -75,10 +44,6 @@ M.gitsigns = {
     keymap("n", "<leader>gB", function()
       require("gitsigns").blame_line()
     end, vim.tbl_extend("force", opts, { desc = "Blame line" }))
-
-    keymap("n", "<leader>td", function()
-      require("gitsigns").preview_hunk_inline()
-    end, vim.tbl_extend("force", opts, { desc = "Preview hunk inline" }))
 
     keymap("n", "<leader>tl", function()
       require("gitsigns").toggle_numhl()
