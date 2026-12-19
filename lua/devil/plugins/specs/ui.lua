@@ -8,6 +8,32 @@ return function()
     },
 
     {
+      "dlyongemallo/diffview.nvim",
+      cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewFileHistory" },
+      keys = {
+        { "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Diffview open" },
+        { "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "Diffview file history" },
+        { "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Diffview repo history" },
+        { "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Diffview close" },
+      },
+      opts = {},
+    },
+
+    {
+      "NeogitOrg/neogit",
+      dependencies = {
+        "nvim-lua/plenary.nvim",
+        "dlyongemallo/diffview.nvim",
+        "nvim-telescope/telescope.nvim",
+      },
+      cmd = "Neogit",
+      keys = {
+        { "<leader>gg", "<cmd>Neogit<cr>", desc = "Neogit" },
+      },
+      opts = {},
+    },
+
+    {
       "nvim-neo-tree/neo-tree.nvim",
       lazy = false,
       dependencies = {
