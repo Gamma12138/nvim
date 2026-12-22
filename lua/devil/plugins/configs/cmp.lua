@@ -155,6 +155,11 @@ return {
     },
   },
 
+  signature = {
+    enabled = true,
+    window = { border = "single" },
+  },
+
   fuzzy = {
     sorts = {
       function(a, b)
