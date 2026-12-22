@@ -4,7 +4,7 @@
 
 ## 首次启动
 
-1. 确保满足[运行环境要求](../README.md#运行环境要求)
+1. 确保满足[运行环境要求](../README.zh.md#运行环境要求)
 2. 将仓库内容放到 `~/.config/nvim` 或软链接过去
 3. 运行 `nvim`，`lazy.nvim` 会自动 bootstrap
 4. 运行 `:Lazy restore`，按 `lazy-lock.json` 还原已验证的插件版本
@@ -75,8 +75,8 @@ selene lua init.lua
 ### 文档格式检查
 
 ```bash
-rumdl fmt README.md README.en.md docs/*.md
-rumdl check README.md README.en.md docs/*.md
+rumdl fmt README.md README.zh.md docs/*.md
+rumdl check README.md README.zh.md docs/*.md
 ```
 
 ## 常用命令
@@ -149,8 +149,8 @@ rumdl check README.md README.en.md docs/*.md
 
 ## 文档维护
 
-- README.md 是主文档和事实来源
-- 英文 README.en.md 是 companion doc，保留项目定位和入口，不做完整镜像
+- `README.md`（英文）是仓库默认入口文档
+- `README.zh.md` 为完整中文文档与事实来源
 - 架构细节下沉到 docs/architecture.md
 - 维护流程和排错下沉到 docs/workflows.md
 - 文档修改后运行 `rumdl fmt` 和 `rumdl check`
