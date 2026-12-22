@@ -25,7 +25,7 @@ return {
   rename = { enabled = true },
   scroll = { enabled = true },
   scope = { enabled = true },
-  notifier = { enabled = false },
+  notifier = { enabled = true },
   quickfile = { enabled = true },
   statuscolumn = { enabled = true },
   words = { enabled = false },

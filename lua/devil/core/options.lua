@@ -38,6 +38,7 @@ local options = {
   wildmenu = true,
 
   signcolumn = "yes", -- always show the sign column, otherwise it would shift the text each time
+  winborder = "single", -- default border style for floating windows
   wrap = false, -- display lines as one long line
   linebreak = true, -- companion to wrap, don't split words
   scrolloff = 8, -- minimal number of screen lines to keep above and below the cursor
@@ -56,6 +57,7 @@ for k, v in pairs(options) do
 end
 
 -- vim.opt.shortmess = "ilmnrx" -- flags to shorten vim messages, see :help 'shortmess'
+vim.opt.messagesopt:append({ "maxheight:50", "pager:<CR>", "timeout:4000" })
 vim.opt.shortmess:append("c") -- don't give |ins-completion-menu| messages
 vim.opt.iskeyword:append("-") -- hyphenated words recognized by searches
 vim.opt.formatoptions:remove({ "c", "o" }) -- keep Enter comment continuation ("r"), disable auto-wrap and `o/O` continuation

@@ -17,6 +17,7 @@ vim.api.nvim_create_user_command("ConfigHealth", function()
 
   local config_modules = {
     "devil.core.keymaps",
+    "devil.core.ui",
     "devil.plugins.configs.lazy",
     "devil.plugins.configs.lsp",
     "devil.plugins.configs.fmt",
