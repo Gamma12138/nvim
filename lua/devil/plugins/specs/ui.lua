@@ -116,6 +116,16 @@ return function()
     },
 
     {
+      "j-hui/fidget.nvim",
+      event = "LspAttach",
+      opts = {
+        notification = {
+          override_vim_notify = false,
+        },
+      },
+    },
+
+    {
       "folke/ts-comments.nvim",
       opts = {},
       event = "VeryLazy",
