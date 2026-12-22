@@ -31,7 +31,8 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 │   │   ├── commands.lua
 │   │   ├── keymaps.lua
 │   │   ├── colorscheme.lua
-│   │   └── diag.lua
+│   │   ├── diag.lua
+│   │   └── ui.lua
 │   └── plugins/
 │       ├── init.lua             # 插件加载入口
 │       ├── specs/               # 插件声明
@@ -62,7 +63,7 @@ nvim-lite 是一套面向日常开发的 Neovim 配置，面向维护者设计�
 ```text
 init.lua
   └─ bootstrap lazy.nvim
-  └─ require("devil.core")       # 基础选项、自动命令、诊断
+  └─ require("devil.core")       # 基础选项、自动命令、诊断、原生 UI
   └─ require("devil.plugins")   # 插件声明与加载
   └─ require("devil.core.keymaps")
   └─ require("devil.core.commands")
@@ -92,10 +93,10 @@ init.lua
 
 | spec 文件 | 覆盖范围 |
 |-----------|----------|
-| core | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
+| core | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、nvim-surround |
 | prog | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
 | telescope | telescope.nvim（`next` 分支） |
-| ui | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
+| ui | neo-tree、heirline、cokeline、dropbar、fidget、gitsigns、which-key、todo-comments、ts-comments |
 
 ### Keymap 策略
 

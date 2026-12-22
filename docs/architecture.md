@@ -10,7 +10,8 @@ init.lua
   └─ devil.core          (core/init.lua)
        ├─ devil.core.options    — 基础选项
        ├─ devil.core.autocmds   — 自动命令
-       └─ devil.core.diag       — 诊断行为
+       ├─ devil.core.diag       — 诊断行为
+       └─ devil.core.ui         — 原生 ui2（命令行/消息/pager）
   └─ devil.plugins        (plugins/init.lua)
        ├─ devil.plugins.specs.* — 插件声明（按领域分组）
        └─ devil.plugins.configs.* — 插件配置实现
@@ -39,10 +40,10 @@ init.lua
 
 | spec 文件 | 覆盖范围 |
 |-----------|----------|
-| `specs/core.lua` | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、noice、nvim-surround |
+| `specs/core.lua` | lazy.nvim、mini.icons、treesitter、mason、LSP 基础、snacks、trouble、nvim-surround |
 | `specs/prog.lua` | blink.cmp、conform.nvim、nvim-lint、nvim-dap、rustaceanvim、lazydev |
 | `specs/telescope.lua` | telescope.nvim（`next` 分支）及内置选择器映射 |
-| `specs/ui.lua` | neo-tree、heirline、cokeline、dropbar、gitsigns、which-key、todo-comments、ts-comments |
+| `specs/ui.lua` | neo-tree、heirline、cokeline、dropbar、fidget、gitsigns、which-key、todo-comments、ts-comments |
 
 ## keymaps 和 commands 组织
 
@@ -61,7 +62,7 @@ init.lua
 | 保留 | 移除/禁用 | 原因 |
 |------|-----------|------|
 | gitsigns.nvim `blame_line` | snacks.git `blame_line` | 同一功能保留 gitsigns |
-| noice.nvim（通知路由） | snacks.notifier | noice 已覆盖消息路由 |
+| 原生 `vim._core.ui2` + `snacks.notifier` + `fidget.nvim` | `noice.nvim` | 原生 `ui2` 负责命令行/消息/pager，`snacks.notifier` 负责 `vim.notify`，`fidget.nvim` 负责 LSP 进度 |
 | LSP documentHighlight | snacks.words | 语义级高亮优先于文本匹配 |
 | neo-tree.nvim | telescope-file-browser.nvim | 常驻侧边栏覆盖临时文件浏览 |
 | conform.nvim `<leader>bf` | `vim.lsp.buf.format` | 统一走 conform 格式化入口 |
