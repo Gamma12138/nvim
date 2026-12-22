@@ -114,8 +114,7 @@ return function()
 
     {
       "mfussenegger/nvim-dap",
-      dependencies = { "jay-babu/mason-nvim-dap.nvim" },
-      cmd = { "DapInstall", "DapUninstall", "DapContinue", "DapToggleRepl" },
+      cmd = { "DapContinue", "DapToggleRepl" },
       keys = {
         { "<leader>dc", "<cmd>DapContinue<CR>", desc = "Continue debug" },
         { "<leader>db", "<cmd>DapToggleBreakpoint<CR>", desc = "Toggle breakpoint" },
