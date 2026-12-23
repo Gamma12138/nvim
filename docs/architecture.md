@@ -88,10 +88,10 @@ init.lua
 
 | 功能 | 配置位置 | 备注 |
 |------|----------|------|
-| LSP 服务器管理 | `configs/lsp.lua` + `configs/mason.lua` | rust_analyzer 由 rustaceanvim 接管；mason-lspconfig 不自动 enable，统一由本配置显式 `vim.lsp.config()` / `vim.lsp.enable()` |
+| LSP 服务器管理 | `configs/lsp.lua` + `configs/mason.lua` | rust_analyzer 由 rustaceanvim 接管；由本配置显式 `vim.lsp.config()` / `vim.lsp.enable()` |
 | LSP 按需启用 | `configs/lsp.lua` 循环内检查 `cmd` | 数组形式检查首个可执行文件；函数形式保留上游 `cmd`，按 buffer 的 `root_dir` 检查全局与项目本地二进制，缺失时返回 nil 跳过 |
 | 补全 | `configs/cmp.lua`（blink.cmp） | |
-| 格式化 | `configs/fmt.lua`（conform.nvim） | `format()` 统一决定优先级：外部 formatter → LSP range/full formatting → 尾随空白清理；`:Format`、`<leader>f`、`<leader>bf`、`gq` 和保存钩子共用该策略 |
+| 格式化 | `configs/fmt.lua`（conform.nvim） | `format()` 统一决定优先级：外部 formatter → LSP range/full formatting → 尾随空白清理；`:Format`、`<leader>bf`、`gq` 和保存钩子共用该策略 |
 | Lint | `configs/lint.lua`（nvim-lint） | |
 | 调试 | `configs/dap.lua` | |
 
