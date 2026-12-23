@@ -1,4 +1,5 @@
 assert(vim.fn.has("nvim-0.13") == 1, "nvim-lite requires Neovim 0.13 or newer")
+vim.loader.enable()
 
 ---@param path string
 ---@param repository string

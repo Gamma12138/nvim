@@ -23,7 +23,6 @@ local opts = {
   severity_sort = true,
   float = {
     source = "if_many",
-    border = "rounded",
     style = "minimal",
     header = "",
     -- prefix = " ",

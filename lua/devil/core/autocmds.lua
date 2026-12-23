@@ -10,13 +10,13 @@ autocmd("TermOpen", {
   desc = "when in term mode automatical enter insert mode",
 })
 
-autocmd("BufEnter", {
+autocmd("FileType", {
   group = commonAugroup,
   callback = function()
-    vim.opt_local.formatoptions:remove("o")
+    vim.opt_local.formatoptions:remove({ "c", "o" })
     vim.opt_local.formatoptions:append("r")
   end,
-  desc = "newlines with `o` do not continue comments",
+  desc = "Keep Enter comment continuation and disable auto-wrap / o/O continuation",
 })
 
 autocmd("TextYankPost", {

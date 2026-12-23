@@ -5,7 +5,6 @@ local options = {
   backup = false, -- create a backup file
   clipboard = "unnamedplus", -- allows neovim to access the system clipboard
   cmdheight = 0, -- keep the command line hidden until needed
-  completeopt = { "menuone", "noselect" }, -- mostly just for cmp
   conceallevel = 0, -- so that `` is visiable in markdown files
   fileencoding = "utf-8", -- the encoding written to a file
   hlsearch = true, -- highlight all matches on previous search pattern
@@ -60,8 +59,4 @@ end
 vim.opt.messagesopt:append({ "maxheight:50", "pager:<CR>", "timeout:4000" })
 vim.opt.shortmess:append("c") -- don't give |ins-completion-menu| messages
 vim.opt.iskeyword:append("-") -- hyphenated words recognized by searches
-vim.opt.formatoptions:remove({ "c", "o" }) -- keep Enter comment continuation ("r"), disable auto-wrap and `o/O` continuation
 vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- separate vim plugins from neovim in case vim still in use
-
-vim.g.encoding = "UTF-8"
-vim.loader.enable() -- improve startup time for neovim
