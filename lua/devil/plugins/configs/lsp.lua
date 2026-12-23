@@ -40,24 +40,6 @@ if is_linux_arm64() then
 end
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem = {
-  documentationFormat = { "markdown", "plaintext" },
-  snippetSupport = true,
-  preselectSupport = true,
-  insertReplaceSupport = true,
-  labelDetailsSupport = true,
-  deprecatedSupport = true,
-  commitCharactersSupport = true,
-  tagSupport = { valueSet = { 1 } },
-  resolveSupport = {
-    properties = {
-      "documentation",
-      "detail",
-      "additionalTextEdits",
-    },
-  },
-}
-
 local has_blink, blink = pcall(require, "blink.cmp")
 if has_blink then
   capabilities = blink.get_lsp_capabilities(capabilities)
@@ -70,7 +52,7 @@ local function jump_diag(count)
     count = count,
     on_jump = function(diagnostic)
       if diagnostic then
-        vim.diagnostic.open_float({ border = "single", scope = "cursor" })
+        vim.diagnostic.open_float({ scope = "cursor" })
       end
     end,
   })
@@ -103,7 +85,7 @@ local function set_lsp_keymaps(bufnr)
     require("telescope.builtin").lsp_references(require("telescope.themes").get_cursor({ reuse_win = true }))
   end, "LSP references")
   map("n", "<leader>lf", function()
-    vim.diagnostic.open_float({ border = "single" })
+    vim.diagnostic.open_float()
   end, "Floating diagnostic")
   map("n", "[d", function()
     jump_diag(-1)
@@ -137,11 +119,6 @@ local function on_attach(client, bufnr)
   set_inlay_hints(client, bufnr)
   set_lsp_keymaps(bufnr)
 end
-
-require("mason-lspconfig").setup({
-  automatic_enable = false,
-  ensure_installed = {},
-})
 
 local function vue_plugin_location()
   local executable = vim.uv.fs_realpath(vim.fn.exepath("vue-language-server"))
@@ -347,21 +324,6 @@ local servers = {
 
   -- NOTE: rust_analyzer is managed by rustaceanvim, not lspconfig.
   -- Do not enable it here to avoid duplicate LSP clients.
-  rust_analyzer = {
-    enabled = false,
-    settings = {
-      rust_analyzer = {
-        checkOnSave = {
-          command = "clippy",
-        },
-        inlayHints = {
-          chainingHints = { enable = true },
-          typeHints = { enable = true },
-          parameterHints = { enable = true },
-        },
-      },
-    },
-  },
 
   svelte = {
     bin = "svelteserver",

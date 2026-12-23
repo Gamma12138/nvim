@@ -2,7 +2,6 @@ return function()
   return {
     { "nvim-lua/plenary.nvim", lazy = false },
     { "folke/lazy.nvim", lazy = false },
-    { "olimorris/onedarkpro.nvim" },
     { "folke/tokyonight.nvim" },
 
     -- Replaced nvim-web-devicons with mini.icons (lighter and compatible)
@@ -76,13 +75,6 @@ return function()
       lazy = false,
       build = ":TSUpdate",
       config = function()
-        vim.api.nvim_create_autocmd("User", {
-          pattern = "TSUpdate",
-          callback = function()
-            require("nvim-treesitter.parsers").cpp.install_info.queries = "queries"
-          end,
-        })
-
         local ensure_installed = {
           "bash",
           "c",
@@ -154,10 +146,6 @@ return function()
     {
       "mason-org/mason.nvim",
       lazy = false,
-      dependencies = {
-        "mason-org/mason-lspconfig.nvim",
-        "rshkarin/mason-nvim-lint",
-      },
       opts = require("devil.plugins.configs.mason"),
     },
 
