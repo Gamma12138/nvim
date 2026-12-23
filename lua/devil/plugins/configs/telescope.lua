@@ -1,3 +1,11 @@
+local function open_with_trouble(prompt_bufnr)
+  require("trouble.sources.telescope").open(prompt_bufnr)
+end
+
+local function add_to_trouble(prompt_bufnr)
+  require("trouble.sources.telescope").add(prompt_bufnr)
+end
+
 return {
   defaults = {
     initial_mode = "insert",
@@ -17,6 +25,13 @@ return {
         -- scroll the preview window up and down
         ["<C-u>"] = "preview_scrolling_up",
         ["<C-d>"] = "preview_scrolling_down",
+        -- send results to Trouble
+        ["<C-t>"] = open_with_trouble,
+        ["<A-t>"] = add_to_trouble,
+      },
+      n = {
+        ["<C-t>"] = open_with_trouble,
+        ["<A-t>"] = add_to_trouble,
       },
     },
 

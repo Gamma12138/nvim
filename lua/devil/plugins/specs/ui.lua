@@ -135,6 +135,9 @@ return function()
       "folke/todo-comments.nvim",
       event = { "BufReadPost", "BufNewFile" },
       cmd = { "TodoQuickFix", "TodoLocList", "TodoTelescope", "TodoTrouble" },
+      keys = {
+        { "<leader>xt", "<cmd>TodoTrouble toggle<cr>", desc = "Todo (Trouble)" },
+      },
       dependencies = { "nvim-lua/plenary.nvim" },
       opts = {},
     },

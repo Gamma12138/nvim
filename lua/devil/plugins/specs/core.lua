@@ -317,10 +317,11 @@ return function()
 
     {
       "folke/trouble.nvim",
-      event = "LspAttach",
       cmd = "Trouble",
       dependencies = "nvim-mini/mini.icons",
-      opts = { use_diagnostic_signs = true },
+      opts = {
+        focus = true,
+      },
       keys = {
         {
           "<leader>xx",
@@ -351,6 +352,30 @@ return function()
           "<leader>xQ",
           "<cmd>Trouble qflist toggle<cr>",
           desc = "Quickfix List (Trouble)",
+        },
+        {
+          "[t",
+          function()
+            local trouble = require("trouble")
+            if trouble.is_open() then
+              trouble.prev({ skip_groups = true, jump = true })
+            else
+              vim.notify("No Trouble window is open", vim.log.levels.INFO)
+            end
+          end,
+          desc = "Previous Trouble Item",
+        },
+        {
+          "]t",
+          function()
+            local trouble = require("trouble")
+            if trouble.is_open() then
+              trouble.next({ skip_groups = true, jump = true })
+            else
+              vim.notify("No Trouble window is open", vim.log.levels.INFO)
+            end
+          end,
+          desc = "Next Trouble Item",
         },
       },
     },
