@@ -197,14 +197,6 @@ return {
     ---After closing a buffer, focus the next one (not previous).
     focus_on_delete = "next",
 
-    ---Exclude netrw buffers from the tabline.
-    filter_valid = function(buffer)
-      return buffer.filetype ~= "netrw"
-    end,
-    filter_visible = function(buffer)
-      return buffer.filename ~= "netrw"
-    end,
-
     ---Newly opened buffers are appended to the end.
     new_buffers_position = "last",
 

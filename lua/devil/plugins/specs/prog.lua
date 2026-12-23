@@ -73,18 +73,11 @@ return function()
       cmd = { "ConformInfo" },
       keys = {
         {
-          "<leader>f",
-          function()
-            require("devil.plugins.configs.fmt").format()
-          end,
-          mode = "",
-          desc = "Format buffer",
-        },
-        {
           "<leader>bf",
           function()
             require("devil.plugins.configs.fmt").format()
           end,
+          mode = { "n", "x" },
           desc = "Format buffer",
         },
       },

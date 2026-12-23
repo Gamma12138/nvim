@@ -255,17 +255,23 @@ local FileType = {
 
 ---Show encoding only when it deviates from utf-8.
 local FileEncoding = {
+  condition = function()
+    local enc = (vim.bo.fenc ~= "" and vim.bo.fenc) or vim.o.enc
+    return enc ~= "utf-8"
+  end,
   provider = function()
     local enc = (vim.bo.fenc ~= "" and vim.bo.fenc) or vim.o.enc
-    return enc ~= "utf-8" and enc:upper()
+    return " " .. enc:upper()
   end,
 }
 
 ---Show file format only when it deviates from unix.
 local FileFormat = {
+  condition = function()
+    return vim.bo.fileformat ~= "unix"
+  end,
   provider = function()
-    local fmt = vim.bo.fileformat
-    return fmt ~= "unix" and fmt:upper()
+    return " " .. vim.bo.fileformat:upper()
   end,
 }
 
@@ -283,23 +289,8 @@ local FileSize = {
   end,
 }
 
----Dynamically build the metadata block; optional fields are inserted only when relevant.
----@return table heirline component tree
-local function get_file_info()
-  local info = { FileIcon, FileType, Space, FileSize }
-  if vim.bo.fileencoding ~= "utf-8" then
-    table.insert(info, Space)
-    table.insert(info, FileEncoding)
-  end
-  if vim.bo.fileformat ~= "unix" then
-    table.insert(info, Space)
-    table.insert(info, FileFormat)
-  end
-  table.insert(info, { provider = "%<" })
-  return utils.insert(FileInfoBlock, unpack(info))
-end
-
-FileInfoBlock = get_file_info()
+FileInfoBlock =
+  utils.insert(FileInfoBlock, FileIcon, FileType, Space, FileSize, FileEncoding, FileFormat, { provider = "%<" })
 
 -- ---------------------------------------------------------------------------
 -- Ruler & ScrollBar
