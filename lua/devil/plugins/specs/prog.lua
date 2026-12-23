@@ -2,7 +2,7 @@ return function()
   return {
     {
       "saghen/blink.cmp",
-      event = "VeryLazy",
+      event = { "InsertEnter", "CmdlineEnter" },
       dependencies = { "saghen/blink.lib", "rafamadriz/friendly-snippets" },
       branch = "main", -- v2 development branch
       build = function()
@@ -17,7 +17,7 @@ return function()
     {
       "saghen/blink.pairs",
       dependencies = "saghen/blink.lib",
-      lazy = false,
+      event = { "BufReadPost", "BufNewFile" },
       build = function()
         require("blink.pairs").build():wait()
       end,
@@ -55,7 +55,6 @@ return function()
 
     {
       "mrcjkb/rustaceanvim",
-      ft = "rust",
       lazy = false,
       version = "^9",
     },
@@ -70,7 +69,7 @@ return function()
     {
       "stevearc/conform.nvim",
       event = { "BufWritePre" },
-      cmd = { "ConformInfo" },
+      cmd = { "ConformInfo", "Format" },
       keys = {
         {
           "<leader>bf",
@@ -81,7 +80,9 @@ return function()
           desc = "Format buffer",
         },
       },
-      opts = require("devil.plugins.configs.fmt").opts,
+      opts = function()
+        return require("devil.plugins.configs.fmt").opts
+      end,
       init = function()
         local function formatexpr()
           return require("devil.plugins.configs.fmt").formatexpr()

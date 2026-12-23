@@ -2,9 +2,10 @@ return function()
   return {
     {
       "lewis6991/gitsigns.nvim",
-      ft = { "gitcommit", "diff" },
       event = { "BufReadPre", "BufNewFile" },
-      opts = require("devil.plugins.configs.others").gitsigns,
+      opts = function()
+        return require("devil.plugins.configs.others").gitsigns
+      end,
     },
 
     {
@@ -35,7 +36,6 @@ return function()
 
     {
       "nvim-neo-tree/neo-tree.nvim",
-      lazy = false,
       dependencies = {
         "nvim-lua/plenary.nvim",
         "nvim-mini/mini.icons",
@@ -46,11 +46,29 @@ return function()
         { "<A-m>", "<cmd> Neotree toggle <CR>", desc = "Toggle neotree" },
         { "<leader>fe", "<cmd>Neotree focus filesystem<CR>", desc = "Open file browser" },
       },
-      opts = require("devil.plugins.configs.neo-tree"),
+      opts = function()
+        return require("devil.plugins.configs.neo-tree")
+      end,
       init = function()
         -- neo-tree clears netrw's FileExplorer group during setup; netrw is disabled here,
         -- so create the group first to keep v:errmsg free of E216.
         vim.api.nvim_create_augroup("FileExplorer", { clear = false })
+        if vim.fn.argc(-1) == 1 then
+          local stat = vim.uv.fs_stat(vim.fn.argv(0))
+          if stat and stat.type == "directory" then
+            require("neo-tree")
+            return
+          end
+        end
+        vim.api.nvim_create_autocmd("BufEnter", {
+          group = vim.api.nvim_create_augroup("devil_neotree_dir", { clear = true }),
+          callback = function(ev)
+            if ev.file ~= "" and vim.fn.isdirectory(ev.file) == 1 then
+              vim.api.nvim_del_augroup_by_name("devil_neotree_dir")
+              require("neo-tree")
+            end
+          end,
+        })
       end,
     },
 
@@ -144,7 +162,7 @@ return function()
 
     {
       "folke/which-key.nvim",
-      keys = { "<leader>", "<c-r>", "<c-w>", '"', "'", "`", "c", "v", "g" },
+      event = "VeryLazy",
       cmd = "WhichKey",
     },
   }

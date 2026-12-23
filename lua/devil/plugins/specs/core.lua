@@ -1,8 +1,8 @@
 return function()
   return {
-    { "nvim-lua/plenary.nvim", lazy = false },
+    { "nvim-lua/plenary.nvim" },
     { "folke/lazy.nvim", lazy = false },
-    { "folke/tokyonight.nvim" },
+    { "folke/tokyonight.nvim", lazy = false, priority = 1000 },
 
     -- Replaced nvim-web-devicons with mini.icons (lighter and compatible)
     {
@@ -24,7 +24,6 @@ return function()
 
     {
       "folke/flash.nvim",
-      event = "VeryLazy",
       opts = {},
       keys = {
         {
@@ -140,19 +139,27 @@ return function()
 
     {
       "nvim-treesitter/nvim-treesitter-context",
-      lazy = false,
+      event = { "BufReadPost", "BufNewFile" },
     },
 
     {
       "mason-org/mason.nvim",
-      lazy = false,
-      opts = require("devil.plugins.configs.mason"),
+      cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonUninstall", "MasonUninstallAll", "MasonLog" },
+      init = function()
+        local sep = (vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1) and ";" or ":"
+        local mason_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin")
+        if vim.uv.fs_stat(mason_bin) and not (vim.env.PATH or ""):find(mason_bin, 1, true) then
+          vim.env.PATH = mason_bin .. sep .. (vim.env.PATH or "")
+        end
+      end,
+      opts = function()
+        return require("devil.plugins.configs.mason")
+      end,
     },
 
     {
       "neovim/nvim-lspconfig",
-      priority = 1000,
-      lazy = false,
+      event = { "BufReadPre", "BufNewFile" },
       dependencies = { "saghen/blink.cmp" },
       config = function()
         require("devil.plugins.configs.lsp")
@@ -163,7 +170,9 @@ return function()
       "folke/snacks.nvim",
       priority = 1000,
       lazy = false,
-      opts = require("devil.plugins.configs.snacks"),
+      opts = function()
+        return require("devil.plugins.configs.snacks")
+      end,
       keys = {
         {
           "<c-\\>",
